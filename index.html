@@ -3,38 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Declaración de Renta 2025 – Personas Naturales</title>
+<title>Declaración de Renta 2025 – Expansión</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --amarillo:#FCD116; --azul:#003893; --rojo:#CE1126; --verde:#1a7a4a;
+    --verde:#4CAF50; --azul:#0056B3; --rojo:#DC2626;
     --verde-claro:#e8f5ee; --naranja:#e07b00; --naranja-claro:#fff3e0;
     --rojo-claro:#fdecea; --azul-claro:#e8eef8; --gris:#f4f6f9;
-    --gris-medio:#dce3ed; --texto:#1a2340; --texto-sec:#4a5568;
-    --sombra:0 4px 20px rgba(0,56,147,0.10); --radio:12px;
+    --gris-medio:#dce3ed; --texto:#3C3D49; --texto-sec:#4a5568;
+    --sombra:0 4px 20px rgba(0,86,179,0.10); --radio:12px;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Segoe UI',Arial,sans-serif;background:#edf1f7;color:var(--texto);min-height:100vh;}
-  .header{background:linear-gradient(135deg,var(--azul) 0%,#001f5c 100%);color:white;}
-  .header-bandera{display:flex;height:6px;}
-  .header-bandera span{flex:1;}
-  .header-bandera .am{background:var(--amarillo);flex:2;}
-  .header-bandera .az{background:var(--azul);}
-  .header-bandera .ro{background:var(--rojo);}
+  body{font-family:'Montserrat','Open Sans',Arial,sans-serif;font-weight:400;background:#edf1f7;color:var(--texto);min-height:100vh;}
+  .header{background:linear-gradient(45deg,var(--verde) 0%,var(--azul) 100%);color:white;}
   .header-content{display:flex;align-items:center;justify-content:space-between;padding:28px 40px 24px;gap:20px;flex-wrap:wrap;}
   .header-logo{display:flex;align-items:center;gap:16px;}
-  .escudo{width:58px;height:58px;background:var(--amarillo);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 14px rgba(0,0,0,0.3);}
-  .header-title h1{font-size:1.55rem;font-weight:700;line-height:1.2;}
+  .isotipo{width:58px;height:58px;flex-shrink:0;filter:drop-shadow(0 4px 14px rgba(0,0,0,0.25));}
+  .header-title h1{font-size:1.55rem;font-weight:700;line-height:1.2;font-family:'Montserrat',Arial,sans-serif;}
+  .header-title .wordmark{font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:0.85rem;opacity:0.85;margin-bottom:2px;}
   .header-title p{font-size:0.88rem;opacity:0.8;margin-top:4px;}
   .header-badge{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);border-radius:40px;padding:10px 22px;text-align:center;}
   .header-badge .ano{font-size:2rem;font-weight:800;line-height:1;}
   .header-badge .sub{font-size:0.75rem;opacity:0.8;}
-  .buscar-box{background:var(--amarillo);padding:16px 40px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
-  .buscar-box label{font-weight:700;color:var(--azul);font-size:0.95rem;white-space:nowrap;}
+  .buscar-box{background:var(--verde);padding:16px 40px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .buscar-box label{font-weight:700;color:white;font-size:0.95rem;white-space:nowrap;}
   .buscar-box input{padding:9px 16px;border:2px solid var(--azul);border-radius:8px;font-size:1rem;width:130px;font-weight:600;outline:none;color:var(--azul);}
   .buscar-box input:focus{border-color:var(--rojo);}
   #resultado-busqueda{font-weight:700;font-size:1rem;color:var(--azul);background:white;padding:8px 18px;border-radius:8px;border-left:4px solid var(--rojo);min-width:220px;display:none;}
   #resultado-busqueda.visible{display:block;}
-  .guia-cc{background:#fffbe6;border-top:2px dashed #e0a800;padding:10px 40px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .guia-cc{background:var(--verde-claro);border-top:2px dashed var(--verde);padding:10px 40px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
   .guia-flecha-ico{font-size:1.3rem;}
   .guia-flecha-txt{font-size:0.88rem;color:var(--azul);}
   .guia-ej{font-size:0.82rem;color:var(--texto-sec);background:white;border-radius:20px;padding:3px 14px;border:1px solid var(--gris-medio);}
@@ -61,7 +60,7 @@
   .umbral-item:nth-child(3){border-left-color:var(--naranja);}
   .umbral-item:nth-child(4){border-left-color:var(--rojo);}
   .umbral-item:nth-child(5){border-left-color:#7c3aed;}
-  .alert-box{background:var(--amarillo);border-radius:10px;padding:16px 20px;font-size:0.9rem;color:var(--azul);font-weight:600;display:flex;align-items:flex-start;gap:10px;margin-top:16px;}
+  .alert-box{background:var(--azul-claro);border-radius:10px;padding:16px 20px;font-size:0.9rem;color:var(--azul);font-weight:600;display:flex;align-items:flex-start;gap:10px;margin-top:16px;}
   .no-obligado-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:4px;}
   .no-obligado-item{background:var(--verde-claro);border-radius:8px;padding:12px 16px;font-size:0.88rem;color:var(--texto);display:flex;align-items:flex-start;gap:10px;border-left:3px solid var(--verde);}
   .no-obligado-item .ico{font-size:1.1rem;flex-shrink:0;}
@@ -82,7 +81,7 @@
   .progreso-fecha{margin:16px 0;}
   .progreso-label{font-size:0.85rem;color:var(--texto-sec);margin-bottom:6px;display:flex;justify-content:space-between;}
   .progreso-bar-outer{background:var(--gris-medio);border-radius:20px;height:10px;overflow:hidden;}
-  .progreso-bar-inner{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--verde) 0%,var(--amarillo) 70%,var(--rojo) 100%);transition:width 0.5s;}
+  .progreso-bar-inner{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--verde) 0%,var(--naranja) 70%,var(--rojo) 100%);transition:width 0.5s;}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
   .chip{padding:5px 14px;border-radius:20px;font-size:0.82rem;font-weight:600;}
   .docs-section{margin-bottom:24px;}
@@ -121,22 +120,22 @@
   .tabla-sanciones td{padding:9px 14px;border-bottom:1px solid var(--gris-medio);}
   .tabla-sanciones tr:last-child td{border-bottom:none;}
   .tabla-sanciones tr:hover td{background:var(--gris);}
-  .contacto-card{background:linear-gradient(135deg,var(--azul) 0%,#001f5c 100%);border-radius:var(--radio);padding:30px 36px;color:white;text-align:center;box-shadow:var(--sombra);}
+  .contacto-card{background:linear-gradient(45deg,var(--verde) 0%,var(--azul) 100%);border-radius:var(--radio);padding:30px 36px;color:white;text-align:center;box-shadow:var(--sombra);}
   .avatar-svg{width:90px;height:90px;margin:0 auto 16px;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.35));}
-  .slogan-texto{font-style:italic;font-size:1.05rem;opacity:0.92;margin-bottom:6px;color:var(--amarillo);font-weight:600;}
-  .contacto-card h3{font-size:1.4rem;font-weight:800;margin-bottom:6px;}
+  .slogan-texto{font-style:italic;font-size:1.05rem;opacity:0.92;margin-bottom:6px;color:#eafff0;font-weight:600;}
+  .contacto-card h3{font-size:1.4rem;font-weight:800;margin-bottom:6px;font-family:'Montserrat',Arial,sans-serif;}
   .contacto-card .cargo{font-size:1rem;opacity:0.85;margin-bottom:4px;}
   .contacto-card .tp{font-size:0.9rem;opacity:0.7;margin-bottom:14px;}
   .contacto-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
   .contacto-btn{display:flex;align-items:center;gap:8px;padding:10px 22px;border-radius:30px;font-size:0.9rem;font-weight:700;text-decoration:none;cursor:pointer;border:none;transition:transform 0.15s,opacity 0.15s;}
   .contacto-btn:hover{transform:translateY(-2px);opacity:0.9;}
   .btn-wa{background:#25D366;color:white;}
-  .btn-email{background:var(--amarillo);color:var(--azul);}
+  .btn-email{background:white;color:var(--azul);}
   #modal-cc{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,20,60,0.65);backdrop-filter:blur(4px);align-items:center;justify-content:center;}
   #modal-cc.visible{display:flex;}
   .modal-inner{background:white;border-radius:20px;max-width:440px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.4);overflow:hidden;animation:popIn 0.3s cubic-bezier(0.175,0.885,0.32,1.275);}
   @keyframes popIn{from{transform:scale(0.8);opacity:0;}to{transform:scale(1);opacity:1;}}
-  .modal-header{background:linear-gradient(135deg,var(--azul) 0%,#001f5c 100%);padding:22px 28px 18px;color:white;text-align:center;position:relative;}
+  .modal-header{background:linear-gradient(45deg,var(--verde) 0%,var(--azul) 100%);padding:22px 28px 18px;color:white;text-align:center;position:relative;}
   .modal-header .modal-ico{font-size:2.8rem;margin-bottom:6px;display:block;}
   .modal-header h4{font-size:0.85rem;opacity:0.8;font-weight:500;text-transform:uppercase;letter-spacing:1px;}
   .modal-cc-display{font-size:1rem;opacity:0.9;margin-top:4px;}
@@ -166,6 +165,16 @@
 </head>
 <body>
 
+<svg style="display:none" aria-hidden="true">
+  <symbol id="isotipo-expansion" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="48" fill="white"/>
+    <path d="M50 14 L78 38 L63 50 L37 50 L22 38 Z" fill="#4CAF50"/>
+    <path d="M50 86 L78 62 L63 50 L37 50 L22 62 Z" fill="#0056B3"/>
+    <polygon points="14,50 29,42 29,58" fill="#0056B3"/>
+    <rect x="27" y="47" width="12" height="6" fill="#0056B3"/>
+  </symbol>
+</svg>
+
 <div id="modal-cc">
   <div class="modal-inner">
     <div class="modal-header">
@@ -185,13 +194,13 @@
 </div>
 
 <div class="header">
-  <div class="header-bandera"><span class="am"></span><span class="az"></span><span class="ro"></span></div>
   <div class="header-content">
     <div class="header-logo">
-      <div class="escudo">🇨🇴</div>
+      <svg class="isotipo" viewBox="0 0 100 100"><use href="#isotipo-expansion"></use></svg>
       <div class="header-title">
+        <div class="wordmark">e Expansión</div>
         <h1>Declaración de Renta – Personas Naturales</h1>
-        <p>Año Gravable 2025 · Información preparada por tu Contador Público</p>
+        <p>Año Gravable 2025 · Información preparada por Expansión</p>
       </div>
     </div>
     <div class="header-badge"><div class="ano">2025</div><div class="sub">Año Gravable</div></div>
@@ -435,35 +444,21 @@
 
   <div id="tab-contacto" class="tab-panel">
     <div class="contacto-card">
-      <svg class="avatar-svg" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="45" cy="45" r="44" fill="#FCD116" stroke="#e0a800" stroke-width="1.5"/>
-        <circle cx="45" cy="28" r="12" fill="#003893"/>
-        <path d="M20 72 Q20 50 45 50 Q70 50 70 72" fill="#003893"/>
-        <path d="M41 50 L45 60 L49 50" fill="#CE1126"/>
-        <rect x="57" y="52" width="14" height="18" rx="2" fill="white" opacity="0.9"/>
-        <line x1="60" y1="57" x2="68" y2="57" stroke="#003893" stroke-width="1.5"/>
-        <line x1="60" y1="61" x2="68" y2="61" stroke="#003893" stroke-width="1.5"/>
-        <line x1="60" y1="65" x2="65" y2="65" stroke="#003893" stroke-width="1.5"/>
-        <line x1="19" y1="55" x2="31" y2="55" stroke="#003893" stroke-width="1.8"/>
-        <line x1="25" y1="52" x2="25" y2="68" stroke="#003893" stroke-width="1.8"/>
-        <ellipse cx="19" cy="58" rx="4" ry="2.5" fill="white" opacity="0.85"/>
-        <ellipse cx="31" cy="58" rx="4" ry="2.5" fill="white" opacity="0.85"/>
-        <text x="45" y="82" font-size="7" fill="#003893" font-weight="bold" text-anchor="middle">★ TP-61684-T ★</text>
-      </svg>
-      <h3>Jorge Luis Estrada Barraza</h3>
-      <div class="cargo">Contador Público Certificado</div>
-      <div class="tp">Tarjeta Profesional N.° TP-61684-T</div>
+      <svg class="avatar-svg" viewBox="0 0 100 100"><use href="#isotipo-expansion"></use></svg>
+      <h3>Nestor A. Molina Salazar</h3>
+      <div class="cargo">Expansión · Asesoría Tributaria</div>
+      <div class="tp">Barranquilla, Colombia</div>
       <div class="slogan-texto">"Tu tranquilidad fiscal, nuestra mayor responsabilidad"</div>
-      <p style="opacity:0.82;font-size:0.88rem;max-width:480px;margin:0 auto 22px;line-height:1.6;">Con experiencia en normas tributarias colombianas, te asesoro con precisión, puntualidad y total cumplimiento normativo. Tu patrimonio está en buenas manos.</p>
+      <p style="opacity:0.82;font-size:0.88rem;max-width:480px;margin:0 auto 22px;line-height:1.6;">Con experiencia en normas tributarias colombianas, te asesoramos con precisión, puntualidad y total cumplimiento normativo. Tu patrimonio está en buenas manos.</p>
       <div class="contacto-btns">
-        <a href="https://wa.me/573116857644?text=Hola%2C%20necesito%20información%20sobre%20mi%20declaración%20de%20renta%202025" target="_blank" class="contacto-btn btn-wa">📱 WhatsApp 311 685 7644</a>
-        <a href="mailto:york0705@hotmail.com" class="contacto-btn btn-email">✉️ york0705@hotmail.com</a>
+        <a href="https://wa.me/573172481098?text=Hola%2C%20necesito%20información%20sobre%20mi%20declaración%20de%20renta%202025" target="_blank" class="contacto-btn btn-wa">📱 WhatsApp 317 248 1098</a>
+        <a href="mailto:info@expansion.com.co" class="contacto-btn btn-email">✉️ info@expansion.com.co</a>
       </div>
     </div>
     <div class="card" style="margin-top:22px;">
       <div class="card-title">📋 ¿Cómo es el proceso?</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
-        <div style="background:var(--gris);border-radius:10px;padding:18px;text-align:center;"><div style="background:var(--azul);color:white;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;margin:0 auto 12px;">1</div><div style="font-weight:700;margin-bottom:6px;color:var(--azul);">Contacto inicial</div><div style="font-size:0.82rem;color:var(--texto-sec);">Escríbenos al WhatsApp <strong>311 685 7644</strong> o a <strong>york0705@hotmail.com</strong>.</div></div>
+        <div style="background:var(--gris);border-radius:10px;padding:18px;text-align:center;"><div style="background:var(--azul);color:white;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;margin:0 auto 12px;">1</div><div style="font-weight:700;margin-bottom:6px;color:var(--azul);">Contacto inicial</div><div style="font-size:0.82rem;color:var(--texto-sec);">Escríbenos al WhatsApp <strong>317 248 1098</strong> o a <strong>info@expansion.com.co</strong>.</div></div>
         <div style="background:var(--gris);border-radius:10px;padding:18px;text-align:center;"><div style="background:var(--verde);color:white;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;margin:0 auto 12px;">2</div><div style="font-weight:700;margin-bottom:6px;color:var(--verde);">Envío de documentos</div><div style="font-size:0.82rem;color:var(--texto-sec);">Nos envías los documentos listados en la pestaña "Documentos".</div></div>
         <div style="background:var(--gris);border-radius:10px;padding:18px;text-align:center;"><div style="background:var(--naranja);color:white;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;margin:0 auto 12px;">3</div><div style="font-weight:700;margin-bottom:6px;color:var(--naranja);">Elaboración y revisión</div><div style="font-size:0.82rem;color:var(--texto-sec);">Elaboramos la declaración y te enviamos el borrador para aprobación.</div></div>
         <div style="background:var(--gris);border-radius:10px;padding:18px;text-align:center;"><div style="background:var(--rojo);color:white;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;margin:0 auto 12px;">4</div><div style="font-weight:700;margin-bottom:6px;color:var(--rojo);">Presentación ante DIAN</div><div style="font-size:0.82rem;color:var(--texto-sec);">Presentamos ante la DIAN y te entregamos el acuse de recibo.</div></div>
@@ -482,9 +477,9 @@
 </div>
 
 <footer>
-  <p>Información preparada con fines orientativos. Consulte a su Contador Público para casos particulares. ·
-  <strong>Jorge Luis Estrada Barraza · TP-61684-T</strong> ·
-  📱 311 685 7644 · ✉️ york0705@hotmail.com · Año Gravable 2025</p>
+  <p>Información preparada con fines orientativos. Consulte a su asesor tributario para casos particulares. ·
+  <strong>Nestor A. Molina Salazar · Expansión · Barranquilla</strong> ·
+  📱 317 248 1098 · ✉️ info@expansion.com.co · Año Gravable 2025</p>
 </footer>
 
 <script>
