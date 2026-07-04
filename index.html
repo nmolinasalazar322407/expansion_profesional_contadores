@@ -23,8 +23,8 @@
   .header{background:linear-gradient(45deg,var(--verde) 0%,var(--azul) 100%);color:white;}
   .header-content{display:flex;align-items:center;justify-content:space-between;padding:24px 40px;gap:20px;flex-wrap:wrap;}
   .header-logo{display:flex;align-items:center;gap:16px;min-width:0;}
-  .logo-badge{background:white;border-radius:12px;padding:6px 12px;box-shadow:0 4px 14px rgba(0,0,0,0.2);flex-shrink:0;line-height:0;}
-  .logo-badge img{height:40px;width:auto;display:block;}
+  .logo-badge{background:white;border-radius:12px;padding:6px;box-shadow:0 4px 14px rgba(0,0,0,0.2);flex-shrink:0;line-height:0;}
+  .logo-badge img{height:46px;width:46px;object-fit:contain;display:block;border-radius:8px;}
   .header-title{min-width:0;}
   .header-title h1{font-size:1.4rem;font-weight:700;line-height:1.25;font-family:'Montserrat',Arial,sans-serif;}
   .header-title p{font-size:0.85rem;opacity:0.85;margin-top:4px;}
@@ -41,6 +41,16 @@
   .guia-flecha-ico{font-size:1.3rem;}
   .guia-flecha-txt{font-size:0.88rem;color:var(--azul);}
   .guia-ej{font-size:0.82rem;color:var(--texto-sec);background:white;border-radius:20px;padding:3px 14px;border:1px solid var(--gris-medio);}
+  .info-tip{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--azul);color:white;font-size:0.72rem;font-weight:700;font-family:Georgia,serif;cursor:pointer;border:none;margin-left:4px;vertical-align:middle;padding:0;}
+  .info-tip .tip-bubble{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(4px);background:var(--texto);color:white;padding:10px 14px;border-radius:10px;font-size:0.8rem;font-weight:500;width:250px;line-height:1.45;box-shadow:0 6px 18px rgba(0,0,0,0.3);opacity:0;pointer-events:none;transition:opacity 0.15s,transform 0.15s;z-index:30;text-align:left;white-space:normal;}
+  .info-tip .tip-bubble::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--texto);}
+  .info-tip:hover .tip-bubble,.info-tip:focus .tip-bubble,.info-tip:focus-within .tip-bubble{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto;}
+  @media(max-width:640px){
+    .info-tip{position:static;display:inline;width:auto;height:auto;background:none;padding:0;margin:0;border-radius:0;font-size:0.8rem;vertical-align:baseline;}
+    .info-tip .tip-bubble{position:static;display:block;opacity:1;pointer-events:auto;transform:none;background:transparent;color:var(--azul);font-weight:500;padding:4px 0 0;margin:0;box-shadow:none;width:100%;font-size:0.8rem;font-style:italic;}
+    .info-tip .tip-bubble::after{display:none;}
+    .info-tip:hover .tip-bubble,.info-tip:focus .tip-bubble,.info-tip:focus-within .tip-bubble{transform:none;}
+  }
   .tabs-wrapper{background:white;border-bottom:3px solid var(--gris-medio);padding:0 40px;overflow-x:auto;white-space:nowrap;}
   .tabs{display:inline-flex;gap:4px;}
   .tab-btn{background:none;border:none;padding:16px 22px 14px;font-size:0.92rem;font-weight:600;color:var(--texto-sec);cursor:pointer;border-bottom:3px solid transparent;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;position:relative;top:3px;white-space:nowrap;}
@@ -160,8 +170,8 @@
   footer{text-align:center;padding:20px;font-size:0.8rem;color:#888;background:white;border-top:2px solid var(--gris-medio);}
   @media(max-width:640px){
     .header-content{padding:18px 20px;gap:14px;}
-    .logo-badge{padding:5px 10px;border-radius:10px;}
-    .logo-badge img{height:32px;}
+    .logo-badge{padding:5px;border-radius:10px;}
+    .logo-badge img{height:36px;width:36px;}
     .header-title h1{font-size:1.15rem;}
     .header-title p{font-size:0.78rem;}
     .header-badge{padding:8px 16px;}
@@ -220,7 +230,7 @@
 <div class="header">
   <div class="header-content">
     <div class="header-logo">
-      <div class="logo-badge"><img src="logo-expansion.jpeg" alt="Expansión Contable"></div>
+      <div class="logo-badge"><img src="logo-icono.jpg" alt="Expansión"></div>
       <div class="header-title">
         <h1>Declaración de Renta – Personas Naturales</h1>
         <p>Año Gravable 2025 · Información preparada por Expansión</p>
@@ -238,7 +248,9 @@
 
 <div class="guia-cc">
   <span class="guia-flecha-ico">☝️</span>
-  <span class="guia-flecha-txt">Ingresa los <strong>2 últimos números</strong> de tu cédula y consulta al instante tu fecha de vencimiento</span>
+  <span class="guia-flecha-txt">Ingresa los <strong>2 últimos números</strong> de tu cédula y consulta al instante tu fecha de vencimiento
+    <button type="button" class="info-tip" aria-label="Más información sobre qué número digitar">ⓘ<span class="tip-bubble">Digita los dos últimos números de cédula si eres residente colombiano, o los dos últimos números de NIT si eres residente extranjero.</span></button>
+  </span>
   <span class="guia-ej">Ej: si tu cédula termina en …<strong>67</strong>, digita <strong>67</strong></span>
 </div>
 
