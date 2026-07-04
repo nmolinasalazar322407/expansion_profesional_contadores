@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Declaración de Renta 2025 – Expansión</title>
+<meta name="theme-color" content="#0056B3">
+<link rel="icon" type="image/jpeg" href="logo-icono.jpg">
+<link rel="apple-touch-icon" href="logo-icono.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
@@ -18,13 +21,14 @@
   *{box-sizing:border-box;margin:0;padding:0;}
   body{font-family:'Montserrat','Open Sans',Arial,sans-serif;font-weight:400;background:#edf1f7;color:var(--texto);min-height:100vh;}
   .header{background:linear-gradient(45deg,var(--verde) 0%,var(--azul) 100%);color:white;}
-  .header-content{display:flex;align-items:center;justify-content:space-between;padding:28px 40px 24px;gap:20px;flex-wrap:wrap;}
-  .header-logo{display:flex;align-items:center;gap:16px;}
-  .isotipo{width:58px;height:58px;flex-shrink:0;filter:drop-shadow(0 4px 14px rgba(0,0,0,0.25));}
-  .header-title h1{font-size:1.55rem;font-weight:700;line-height:1.2;font-family:'Montserrat',Arial,sans-serif;}
-  .header-title .wordmark{font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:0.85rem;opacity:0.85;margin-bottom:2px;}
-  .header-title p{font-size:0.88rem;opacity:0.8;margin-top:4px;}
-  .header-badge{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);border-radius:40px;padding:10px 22px;text-align:center;}
+  .header-content{display:flex;align-items:center;justify-content:space-between;padding:24px 40px;gap:20px;flex-wrap:wrap;}
+  .header-logo{display:flex;align-items:center;gap:16px;min-width:0;}
+  .logo-badge{background:white;border-radius:12px;padding:6px 12px;box-shadow:0 4px 14px rgba(0,0,0,0.2);flex-shrink:0;line-height:0;}
+  .logo-badge img{height:40px;width:auto;display:block;}
+  .header-title{min-width:0;}
+  .header-title h1{font-size:1.4rem;font-weight:700;line-height:1.25;font-family:'Montserrat',Arial,sans-serif;}
+  .header-title p{font-size:0.85rem;opacity:0.85;margin-top:4px;}
+  .header-badge{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);border-radius:40px;padding:10px 22px;text-align:center;flex-shrink:0;}
   .header-badge .ano{font-size:2rem;font-weight:800;line-height:1;}
   .header-badge .sub{font-size:0.75rem;opacity:0.8;}
   .buscar-box{background:var(--verde);padding:16px 40px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
@@ -64,7 +68,8 @@
   .no-obligado-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:4px;}
   .no-obligado-item{background:var(--verde-claro);border-radius:8px;padding:12px 16px;font-size:0.88rem;color:var(--texto);display:flex;align-items:flex-start;gap:10px;border-left:3px solid var(--verde);}
   .no-obligado-item .ico{font-size:1.1rem;flex-shrink:0;}
-  .table-responsive{overflow-x:auto;}
+  .table-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tabs-wrapper{-webkit-overflow-scrolling:touch;}
   .venc-table{width:100%;border-collapse:collapse;font-size:0.9rem;}
   .venc-table th{background:var(--azul);color:white;padding:12px 16px;text-align:left;font-weight:600;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.5px;}
   .venc-table th:first-child{border-radius:8px 0 0 0;}
@@ -121,7 +126,8 @@
   .tabla-sanciones tr:last-child td{border-bottom:none;}
   .tabla-sanciones tr:hover td{background:var(--gris);}
   .contacto-card{background:linear-gradient(45deg,var(--verde) 0%,var(--azul) 100%);border-radius:var(--radio);padding:30px 36px;color:white;text-align:center;box-shadow:var(--sombra);}
-  .avatar-svg{width:90px;height:90px;margin:0 auto 16px;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.35));}
+  .avatar-frame{width:90px;height:90px;margin:0 auto 16px;border-radius:22px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.35);}
+  .avatar-frame img{width:100%;height:100%;object-fit:cover;display:block;}
   .slogan-texto{font-style:italic;font-size:1.05rem;opacity:0.92;margin-bottom:6px;color:#eafff0;font-weight:600;}
   .contacto-card h3{font-size:1.4rem;font-weight:800;margin-bottom:6px;font-family:'Montserrat',Arial,sans-serif;}
   .contacto-card .cargo{font-size:1rem;opacity:0.85;margin-bottom:4px;}
@@ -153,27 +159,45 @@
   .modal-btn-ver:hover{opacity:0.88;transform:translateY(-1px);}
   footer{text-align:center;padding:20px;font-size:0.8rem;color:#888;background:white;border-top:2px solid var(--gris-medio);}
   @media(max-width:640px){
-    .header-content{padding:20px;}
-    .buscar-box{padding:14px 20px;}
+    .header-content{padding:18px 20px;gap:14px;}
+    .logo-badge{padding:5px 10px;border-radius:10px;}
+    .logo-badge img{height:32px;}
+    .header-title h1{font-size:1.15rem;}
+    .header-title p{font-size:0.78rem;}
+    .header-badge{padding:8px 16px;}
+    .header-badge .ano{font-size:1.5rem;}
+    .buscar-box{padding:14px 20px;flex-direction:column;align-items:stretch;}
+    .buscar-box label{white-space:normal;}
+    .buscar-box input{width:100%;}
+    #resultado-busqueda{width:100%;}
     .guia-cc{padding:10px 16px;}
+    .guia-ej{width:100%;}
     .tabs-wrapper{padding:0 16px;}
+    .tab-btn{padding:14px 14px 12px;font-size:0.85rem;}
     .main{padding:0 12px 40px;}
-    .card{padding:20px;}
+    .card{padding:18px;}
+    .card-title{font-size:1.05rem;}
     .umbrales-grid{grid-template-columns:1fr 1fr;}
+    .no-obligado-grid{grid-template-columns:1fr;}
+    .contacto-card{padding:26px 20px;}
+    .contacto-btns{flex-direction:column;}
+    .contacto-btn{justify-content:center;width:100%;}
+    .porcentaje-box{flex-direction:column;}
+    .modal-body{padding:20px;}
+    .modal-header{padding:20px 20px 16px;}
+    .sancion-body{padding:16px;}
+    .tabla-sanciones{font-size:0.78rem;}
+    .tabla-sanciones th,.tabla-sanciones td{padding:7px 8px;}
+  }
+  @media(max-width:420px){
+    .umbrales-grid{grid-template-columns:1fr;}
+    .header-content{justify-content:center;text-align:center;}
+    .header-logo{flex-direction:column;}
+    .header-badge{width:100%;}
   }
 </style>
 </head>
 <body>
-
-<svg style="display:none" aria-hidden="true">
-  <symbol id="isotipo-expansion" viewBox="0 0 100 100">
-    <circle cx="50" cy="50" r="48" fill="white"/>
-    <path d="M50 14 L78 38 L63 50 L37 50 L22 38 Z" fill="#4CAF50"/>
-    <path d="M50 86 L78 62 L63 50 L37 50 L22 62 Z" fill="#0056B3"/>
-    <polygon points="14,50 29,42 29,58" fill="#0056B3"/>
-    <rect x="27" y="47" width="12" height="6" fill="#0056B3"/>
-  </symbol>
-</svg>
 
 <div id="modal-cc">
   <div class="modal-inner">
@@ -196,9 +220,8 @@
 <div class="header">
   <div class="header-content">
     <div class="header-logo">
-      <svg class="isotipo" viewBox="0 0 100 100"><use href="#isotipo-expansion"></use></svg>
+      <div class="logo-badge"><img src="logo-expansion.jpeg" alt="Expansión Contable"></div>
       <div class="header-title">
-        <div class="wordmark">e Expansión</div>
         <h1>Declaración de Renta – Personas Naturales</h1>
         <p>Año Gravable 2025 · Información preparada por Expansión</p>
       </div>
@@ -261,8 +284,8 @@
           <div style="font-size:2rem;font-weight:800;color:var(--azul);">$49.799</div>
           <div style="font-size:0.85rem;color:var(--texto-sec);margin-top:6px;">Valor UVT año 2025<br><small>(Resolución DIAN)</small></div>
         </div>
-        <div style="flex:2;min-width:240px;">
-          <table style="width:100%;font-size:0.88rem;border-collapse:collapse;">
+        <div style="flex:2;min-width:240px;" class="table-responsive">
+          <table style="width:100%;min-width:420px;font-size:0.88rem;border-collapse:collapse;">
             <tr style="background:var(--gris-medio);"><th style="padding:9px 14px;text-align:left;">Concepto</th><th style="padding:9px 14px;text-align:right;">UVT</th><th style="padding:9px 14px;text-align:right;">Pesos 2025</th></tr>
             <tr><td style="padding:8px 14px;border-bottom:1px solid var(--gris-medio);">Patrimonio bruto</td><td style="padding:8px 14px;text-align:right;border-bottom:1px solid var(--gris-medio);">4.500</td><td style="padding:8px 14px;text-align:right;border-bottom:1px solid var(--gris-medio);font-weight:700;color:var(--azul);">$224.095.500</td></tr>
             <tr><td style="padding:8px 14px;border-bottom:1px solid var(--gris-medio);">Ingresos brutos</td><td style="padding:8px 14px;text-align:right;border-bottom:1px solid var(--gris-medio);">1.400</td><td style="padding:8px 14px;text-align:right;border-bottom:1px solid var(--gris-medio);font-weight:700;color:var(--azul);">$69.718.600</td></tr>
@@ -393,12 +416,12 @@
       <div class="sancion-header">🕐 Sanción por Extemporaneidad – Art. 641 E.T.</div>
       <div class="sancion-body">
         <p>Si presentas <strong>después de la fecha límite</strong>:</p>
-        <table class="tabla-sanciones">
+        <div class="table-responsive"><table class="tabla-sanciones">
           <tr><th>Situación</th><th>Sanción</th><th>Mínimo</th></tr>
           <tr><td>Antes del emplazamiento DIAN</td><td><strong>5%</strong> del impuesto por mes o fracción</td><td>10 UVT ($497.990)</td></tr>
           <tr><td>Después del emplazamiento DIAN</td><td><strong>10%</strong> del impuesto por mes o fracción</td><td>10 UVT ($497.990)</td></tr>
           <tr><td>Sin impuesto a cargo</td><td><strong>1%</strong> del patrimonio líquido por mes</td><td>10 UVT ($497.990)</td></tr>
-        </table>
+        </table></div>
         <p style="margin-top:12px;"><strong>Tope:</strong> no supera el 100% del impuesto (50% del patrimonio si no hay impuesto).</p>
       </div>
     </div>
@@ -406,30 +429,30 @@
       <div class="sancion-header">💰 Intereses de Mora – Art. 634 E.T.</div>
       <div class="sancion-body">
         <p>El saldo no pagado genera intereses a la <strong>tasa de usura vigente</strong> certificada por la Superintendencia Financiera.</p>
-        <table class="tabla-sanciones">
+        <div class="table-responsive"><table class="tabla-sanciones">
           <tr><th>Concepto</th><th>Descripción</th></tr>
           <tr><td><strong>Tasa de mora</strong></td><td>Tasa de usura vigente al momento del pago (generalmente 28%–35% EA).</td></tr>
           <tr><td><strong>Cálculo</strong></td><td>Día a día desde el vencimiento hasta el pago efectivo.</td></tr>
           <tr><td><strong>Acumulación</strong></td><td>Se suma a la sanción por extemporaneidad.</td></tr>
-        </table>
+        </table></div>
         <p style="margin-top:12px;color:var(--rojo);"><strong>⚠️ Ejemplo:</strong> Un impuesto de $5.000.000 con 3 meses de retraso puede generar más de $900.000 adicionales.</p>
       </div>
     </div>
     <div class="sancion-card sancion-verde">
       <div class="sancion-header">✅ Corrección de la declaración – Art. 588 E.T.</div>
       <div class="sancion-body">
-        <table class="tabla-sanciones">
+        <div class="table-responsive"><table class="tabla-sanciones">
           <tr><th>Tipo de corrección</th><th>Sanción</th></tr>
           <tr><td>Aumenta impuesto — antes de emplazamiento</td><td><strong>10%</strong> del mayor valor a pagar</td></tr>
           <tr><td>Aumenta impuesto — después de emplazamiento</td><td><strong>20%</strong> del mayor valor a pagar</td></tr>
           <tr><td>Disminuye impuesto o aumenta saldo a favor</td><td>Sin sanción, dentro del año siguiente al vencimiento.</td></tr>
-        </table>
+        </table></div>
         <p style="margin-top:12px;color:var(--verde);"><strong>💡 Consejo:</strong> Revisa con tu contador antes de presentar para evitar correcciones costosas.</p>
       </div>
     </div>
     <div class="card">
       <div class="card-title">📊 Resumen comparativo de sanciones</div>
-      <table class="tabla-sanciones">
+      <div class="table-responsive"><table class="tabla-sanciones" style="min-width:520px;">
         <tr><th>Sanción</th><th>%</th><th>Base</th><th>Norma</th></tr>
         <tr><td>No declarar</td><td style="color:var(--rojo);font-weight:700;">20%</td><td>Ingresos o patrimonio</td><td>Art. 643 E.T.</td></tr>
         <tr><td>No declarar (voluntaria antes de emplazamiento)</td><td style="color:var(--naranja);font-weight:700;">10%</td><td>Ingresos o patrimonio</td><td>Art. 643 E.T.</td></tr>
@@ -438,13 +461,13 @@
         <tr><td>Corrección (antes de emplazamiento)</td><td style="color:var(--naranja);font-weight:700;">10%</td><td>Mayor impuesto</td><td>Art. 588 E.T.</td></tr>
         <tr><td>Corrección (después de emplazamiento)</td><td style="color:var(--rojo);font-weight:700;">20%</td><td>Mayor impuesto</td><td>Art. 588 E.T.</td></tr>
         <tr><td>Intereses de mora</td><td style="color:var(--azul);font-weight:700;">Tasa usura</td><td>Saldo a pagar diario</td><td>Art. 634 E.T.</td></tr>
-      </table>
+      </table></div>
     </div>
   </div>
 
   <div id="tab-contacto" class="tab-panel">
     <div class="contacto-card">
-      <svg class="avatar-svg" viewBox="0 0 100 100"><use href="#isotipo-expansion"></use></svg>
+      <div class="avatar-frame"><img src="logo-icono.jpg" alt="Expansión"></div>
       <h3>Nestor A. Molina Salazar</h3>
       <div class="cargo">Expansión · Asesoría Tributaria</div>
       <div class="tp">Barranquilla, Colombia</div>
