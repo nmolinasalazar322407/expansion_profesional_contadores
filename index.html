@@ -51,11 +51,17 @@
     .info-tip .tip-bubble::after{display:none;}
     .info-tip:hover .tip-bubble,.info-tip:focus .tip-bubble,.info-tip:focus-within .tip-bubble{transform:none;}
   }
-  .tabs-wrapper{background:white;border-bottom:3px solid var(--gris-medio);padding:0 40px;overflow-x:auto;white-space:nowrap;}
-  .tabs{display:inline-flex;gap:4px;}
-  .tab-btn{background:none;border:none;padding:16px 22px 14px;font-size:0.92rem;font-weight:600;color:var(--texto-sec);cursor:pointer;border-bottom:3px solid transparent;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;position:relative;top:3px;white-space:nowrap;}
-  .tab-btn:hover{color:var(--azul);background:var(--gris);}
-  .tab-btn.active{color:var(--azul);border-bottom-color:var(--azul);background:var(--azul-claro);border-radius:10px 10px 0 0;}
+  .nav-dropdown-wrapper{background:white;border-bottom:3px solid var(--gris-medio);padding:14px 40px;position:relative;}
+  .nav-dropdown-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:340px;background:var(--gris);border:2px solid var(--gris-medio);border-radius:10px;padding:12px 16px;font-size:0.95rem;font-weight:700;color:var(--azul);cursor:pointer;font-family:inherit;transition:border-color 0.15s;}
+  .nav-dropdown-btn:hover,.nav-dropdown-btn[aria-expanded="true"]{border-color:var(--azul);}
+  .nav-current{display:flex;align-items:center;gap:10px;}
+  .nav-chevron{color:var(--texto-sec);font-size:0.75rem;transition:transform 0.2s;}
+  .nav-dropdown-btn[aria-expanded="true"] .nav-chevron{transform:rotate(180deg);}
+  .nav-dropdown-list{position:absolute;top:100%;left:40px;width:340px;max-width:calc(100% - 80px);background:white;border:2px solid var(--gris-medio);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.18);margin-top:4px;list-style:none;padding:6px;z-index:50;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity 0.15s,transform 0.15s;max-height:0;overflow:hidden;}
+  .nav-dropdown-list.open{opacity:1;pointer-events:auto;transform:translateY(0);max-height:400px;overflow:auto;}
+  .nav-option{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;font-size:0.92rem;font-weight:600;color:var(--texto-sec);cursor:pointer;}
+  .nav-option:hover{background:var(--gris);}
+  .nav-option.active{background:var(--azul-claro);color:var(--azul);}
   .tab-icon{font-size:1.1rem;}
   .main{max-width:1100px;margin:30px auto;padding:0 20px 60px;}
   .tab-panel{display:none;animation:fadeIn 0.3s ease;}
@@ -79,7 +85,6 @@
   .no-obligado-item{background:var(--verde-claro);border-radius:8px;padding:12px 16px;font-size:0.88rem;color:var(--texto);display:flex;align-items:flex-start;gap:10px;border-left:3px solid var(--verde);}
   .no-obligado-item .ico{font-size:1.1rem;flex-shrink:0;}
   .table-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch;}
-  .tabs-wrapper{-webkit-overflow-scrolling:touch;}
   .venc-table{width:100%;border-collapse:collapse;font-size:0.9rem;}
   .venc-table th{background:var(--azul);color:white;padding:12px 16px;text-align:left;font-weight:600;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.5px;}
   .venc-table th:first-child{border-radius:8px 0 0 0;}
@@ -182,8 +187,9 @@
     #resultado-busqueda{width:100%;}
     .guia-cc{padding:10px 16px;}
     .guia-ej{width:100%;}
-    .tabs-wrapper{padding:0 16px;}
-    .tab-btn{padding:14px 14px 12px;font-size:0.85rem;}
+    .nav-dropdown-wrapper{padding:12px 16px;}
+    .nav-dropdown-btn{max-width:100%;}
+    .nav-dropdown-list{left:16px;width:calc(100% - 32px);max-width:calc(100% - 32px);}
     .main{padding:0 12px 40px;}
     .card{padding:18px;}
     .card-title{font-size:1.05rem;}
@@ -254,14 +260,18 @@
   <span class="guia-ej">Ej: si tu cédula termina en …<strong>67</strong>, digita <strong>67</strong></span>
 </div>
 
-<div class="tabs-wrapper">
-  <div class="tabs">
-    <button class="tab-btn active" onclick="showTab('obligados',this)"><span class="tab-icon">📋</span>¿Quién declara?</button>
-    <button class="tab-btn" onclick="showTab('vencimientos',this)"><span class="tab-icon">📅</span>Vencimientos</button>
-    <button class="tab-btn" onclick="showTab('documentos',this)"><span class="tab-icon">📁</span>Documentos</button>
-    <button class="tab-btn" onclick="showTab('sanciones',this)"><span class="tab-icon">⚠️</span>Sanciones</button>
-    <button class="tab-btn" onclick="showTab('contacto',this)"><span class="tab-icon">👤</span>Contacto</button>
-  </div>
+<div class="nav-dropdown-wrapper" id="nav-dropdown-wrapper">
+  <button type="button" class="nav-dropdown-btn" id="nav-dropdown-btn" aria-haspopup="listbox" aria-expanded="false" onclick="toggleNavMenu()">
+    <span class="nav-current"><span class="tab-icon" id="nav-current-icon">📋</span><span id="nav-current-label">¿Quién declara?</span></span>
+    <span class="nav-chevron">▾</span>
+  </button>
+  <ul class="nav-dropdown-list" id="nav-dropdown-list" role="listbox">
+    <li class="nav-option active" role="option" data-tab="obligados" data-label="¿Quién declara?" onclick="showTab('obligados')"><span class="tab-icon">📋</span>¿Quién declara?</li>
+    <li class="nav-option" role="option" data-tab="vencimientos" data-label="Vencimientos" onclick="showTab('vencimientos')"><span class="tab-icon">📅</span>Vencimientos</li>
+    <li class="nav-option" role="option" data-tab="documentos" data-label="Documentos" onclick="showTab('documentos')"><span class="tab-icon">📁</span>Documentos</li>
+    <li class="nav-option" role="option" data-tab="sanciones" data-label="Sanciones" onclick="showTab('sanciones')"><span class="tab-icon">⚠️</span>Sanciones</li>
+    <li class="nav-option" role="option" data-tab="contacto" data-label="Contacto" onclick="showTab('contacto')"><span class="tab-icon">👤</span>Contacto</li>
+  </ul>
 </div>
 
 <div class="main">
@@ -594,12 +604,33 @@
   const diasPasados=Math.max(0,Math.min(totalDias,(hoy-inicio)/(1000*60*60*24)));
   document.getElementById('barra-progreso').style.width=Math.round((diasPasados/totalDias)*100)+'%';
 
-  function showTab(name,btn){
+  function showTab(name){
     document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
     document.getElementById('tab-'+name).classList.add('active');
-    if(btn)btn.classList.add('active');
+    document.querySelectorAll('.nav-option').forEach(o=>o.classList.toggle('active',o.dataset.tab===name));
+    const opt=document.querySelector(`.nav-option[data-tab="${name}"]`);
+    if(opt){
+      document.getElementById('nav-current-icon').textContent=opt.querySelector('.tab-icon').textContent;
+      document.getElementById('nav-current-label').textContent=opt.dataset.label;
+    }
+    closeNavMenu();
   }
+
+  function toggleNavMenu(){
+    const list=document.getElementById('nav-dropdown-list');
+    const open=!list.classList.contains('open');
+    list.classList.toggle('open',open);
+    document.getElementById('nav-dropdown-btn').setAttribute('aria-expanded',open);
+  }
+  function closeNavMenu(){
+    document.getElementById('nav-dropdown-list').classList.remove('open');
+    document.getElementById('nav-dropdown-btn').setAttribute('aria-expanded','false');
+  }
+  document.addEventListener('click',function(e){
+    const wrapper=document.getElementById('nav-dropdown-wrapper');
+    if(wrapper && !wrapper.contains(e.target))closeNavMenu();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeNavMenu();});
 
   function cerrarModal(){document.getElementById('modal-cc').classList.remove('visible');}
   document.getElementById('modal-cc').addEventListener('click',function(e){if(e.target===this)cerrarModal();});
@@ -607,8 +638,7 @@
 
   function irAVencimientos(){
     cerrarModal();
-    const btn=document.querySelector('.tab-btn[onclick*="vencimientos"]');
-    showTab('vencimientos',btn);
+    showTab('vencimientos');
     window.scrollTo({top:0,behavior:'smooth'});
     setTimeout(()=>{const hl=document.querySelector('.highlight-row');if(hl)hl.scrollIntoView({behavior:'smooth',block:'center'});},400);
   }
