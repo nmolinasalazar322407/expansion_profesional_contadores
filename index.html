@@ -130,6 +130,8 @@
   .upload-field input:focus{border-color:var(--azul);}
   .upload-btn{border:none;border-radius:8px;background:var(--azul);color:white;padding:12px 20px;font:inherit;font-size:0.88rem;font-weight:700;cursor:pointer;}
   .upload-btn:hover{background:#00458f;}
+  .upload-btn:disabled{opacity:0.6;cursor:not-allowed;}
+  .upload-link{display:inline-block;margin-top:8px;font-weight:700;color:var(--azul);text-decoration:underline;}
   .upload-status{display:none;margin-top:14px;padding:12px 14px;border-radius:8px;font-size:0.84rem;line-height:1.5;}
   .upload-status.visible{display:block;}
   .upload-status.ok{background:white;border-left:4px solid var(--verde);color:var(--texto);}
@@ -383,7 +385,7 @@
   <div id="tab-documentos" class="tab-panel">
     <div class="upload-card">
       <h3>☁️ Cargar documentos en Drive</h3>
-      <p>Ingresa la cédula completa del contribuyente. Los archivos deben comenzar con ese número para que puedan identificarse y clasificarse correctamente.</p>
+      <p>Ingresa tu número de cédula. Crearemos (o abriremos) una carpeta privada en Drive con tu número para que subas ahí todos tus documentos. Solo tú recibes el enlace de tu carpeta.</p>
       <div class="upload-form">
         <div class="upload-field">
           <label for="cedula-documentos">Número de cédula (sin puntos ni espacios)</label>
@@ -657,9 +659,13 @@
     closeNavMenu();
   }
 
-  function abrirCargaDrive(){
+  // Pega aquí la URL /exec obtenida al desplegar google-apps-script/Code.gs.
+  const DRIVE_FOLDER_API_URL='PEGAR_AQUI_URL_APPS_SCRIPT';
+
+  async function abrirCargaDrive(){
     const input=document.getElementById('cedula-documentos');
     const estado=document.getElementById('estado-carga');
+    const boton=document.querySelector('.upload-btn');
     const cedula=input.value.replace(/\D/g,'');
     input.value=cedula;
     if(cedula.length<6||cedula.length>10){
@@ -668,11 +674,44 @@
       input.focus();
       return;
     }
-    const prefijo=cedula+'_';
-    estado.className='upload-status visible ok';
-    estado.innerHTML=`✅ Clasificación asignada: <strong>${cedula}</strong>.<br>Antes de subir cada archivo, nómbralo comenzando por <strong>${prefijo}</strong>. Ejemplo: <strong>${prefijo}certificado_bancario.pdf</strong>`;
-    localStorage.setItem('cedulaCargaDocumentos',cedula);
-    window.open('https://drive.google.com/drive/folders/1YwrUEbCsCq8EIUFaKQ1zvhrC93zHonvh?usp=sharing','_blank','noopener,noreferrer');
+    if(!DRIVE_FOLDER_API_URL.startsWith('https://script.google.com/macros/s/')||!DRIVE_FOLDER_API_URL.endsWith('/exec')){
+      estado.className='upload-status visible error';
+      estado.textContent='La integración con Drive aún no está configurada. Contacta al administrador.';
+      return;
+    }
+    estado.className='upload-status visible';
+    estado.textContent='Preparando tu carpeta segura en Drive…';
+    boton.disabled=true;
+    try{
+      // Apps Script no expone encabezados CORS para fetch: JSONP (cargar un
+      // <script>) permite invocarlo desde el sitio estático sin exponer credenciales.
+      const resultado=await llamarDriveApi(cedula);
+      if(!resultado.ok)throw new Error(resultado.error||'No fue posible crear la carpeta.');
+      localStorage.setItem('cedulaCargaDocumentos',cedula);
+      estado.className='upload-status visible ok';
+      // No abrimos la pestaña automáticamente: tras un await el navegador
+      // bloquea el pop-up. Mostramos un enlace que el usuario pulsa (gesto directo).
+      estado.innerHTML=`✅ Tu carpeta <strong>${cedula}</strong> está ${resultado.created?'creada':'lista'}. `+
+        `<a class="upload-link" href="${resultado.folderUrl}" target="_blank" rel="noopener noreferrer">Abrir mi carpeta y subir documentos →</a>`;
+    }catch(error){
+      estado.className='upload-status visible error';
+      estado.textContent='No se pudo preparar la carpeta: '+error.message;
+    }finally{
+      boton.disabled=false;
+    }
+  }
+
+  function llamarDriveApi(cedula){
+    return new Promise((resolve,reject)=>{
+      const callback='driveFolderCallback_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+      const script=document.createElement('script');
+      const limpiar=()=>{ delete window[callback]; script.remove(); };
+      const timeout=setTimeout(()=>{ limpiar(); reject(new Error('La solicitud tardó demasiado.')); },20000);
+      window[callback]=(respuesta)=>{ clearTimeout(timeout); limpiar(); resolve(respuesta); };
+      script.onerror=()=>{ clearTimeout(timeout); limpiar(); reject(new Error('No se pudo conectar con Drive.')); };
+      script.src=DRIVE_FOLDER_API_URL+'?cedula='+encodeURIComponent(cedula)+'&callback='+encodeURIComponent(callback);
+      document.head.appendChild(script);
+    });
   }
 
   function toggleNavMenu(){
