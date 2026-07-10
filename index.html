@@ -120,6 +120,20 @@
   .docs-list li:last-child{border-bottom:none;}
   .docs-list li:hover{background:var(--gris);}
   .doc-num{background:var(--azul);color:white;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0;margin-top:1px;}
+  .upload-card{background:linear-gradient(135deg,var(--azul-claro),var(--verde-claro));border:2px solid var(--gris-medio);border-radius:12px;padding:22px;margin-bottom:24px;}
+  .upload-card h3{color:var(--azul);font-size:1.05rem;margin-bottom:8px;}
+  .upload-card p{font-size:0.86rem;color:var(--texto-sec);line-height:1.5;margin-bottom:14px;}
+  .upload-form{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;}
+  .upload-field{flex:1;min-width:230px;}
+  .upload-field label{display:block;font-size:0.82rem;font-weight:700;color:var(--texto);margin-bottom:6px;}
+  .upload-field input{width:100%;padding:11px 13px;border:2px solid var(--gris-medio);border-radius:8px;font:inherit;color:var(--texto);outline:none;}
+  .upload-field input:focus{border-color:var(--azul);}
+  .upload-btn{border:none;border-radius:8px;background:var(--azul);color:white;padding:12px 20px;font:inherit;font-size:0.88rem;font-weight:700;cursor:pointer;}
+  .upload-btn:hover{background:#00458f;}
+  .upload-status{display:none;margin-top:14px;padding:12px 14px;border-radius:8px;font-size:0.84rem;line-height:1.5;}
+  .upload-status.visible{display:block;}
+  .upload-status.ok{background:white;border-left:4px solid var(--verde);color:var(--texto);}
+  .upload-status.error{background:var(--rojo-claro);border-left:4px solid var(--rojo);color:var(--rojo);}
   .docs-section:nth-child(2) .docs-section-title{background:var(--verde);}
   .docs-section:nth-child(2) .doc-num{background:var(--verde);}
   .docs-section:nth-child(3) .docs-section-title{background:var(--naranja);}
@@ -367,6 +381,18 @@
   </div>
 
   <div id="tab-documentos" class="tab-panel">
+    <div class="upload-card">
+      <h3>☁️ Cargar documentos en Drive</h3>
+      <p>Ingresa la cédula completa del contribuyente. Los archivos deben comenzar con ese número para que puedan identificarse y clasificarse correctamente.</p>
+      <div class="upload-form">
+        <div class="upload-field">
+          <label for="cedula-documentos">Número de cédula (sin puntos ni espacios)</label>
+          <input id="cedula-documentos" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="Ejemplo: 1234567890" aria-describedby="estado-carga">
+        </div>
+        <button class="upload-btn" type="button" onclick="abrirCargaDrive()">Subir documentos</button>
+      </div>
+      <div id="estado-carga" class="upload-status" role="status" aria-live="polite"></div>
+    </div>
     <div class="card" style="padding-bottom:8px;">
       <div class="card-title">📁 Documentos para elaborar tu declaración de renta 2025</div>
       <p style="font-size:0.9rem;color:var(--texto-sec);margin-bottom:24px;">Reúne todo <strong>antes de contactar a tu contador</strong>. Valores al período enero 1 – diciembre 31 de 2025.</p>
@@ -629,6 +655,24 @@
       document.getElementById('nav-current-label').textContent=opt.dataset.label;
     }
     closeNavMenu();
+  }
+
+  function abrirCargaDrive(){
+    const input=document.getElementById('cedula-documentos');
+    const estado=document.getElementById('estado-carga');
+    const cedula=input.value.replace(/\D/g,'');
+    input.value=cedula;
+    if(cedula.length<6||cedula.length>10){
+      estado.className='upload-status visible error';
+      estado.textContent='Ingresa un número de cédula válido, entre 6 y 10 dígitos.';
+      input.focus();
+      return;
+    }
+    const prefijo=cedula+'_';
+    estado.className='upload-status visible ok';
+    estado.innerHTML=`✅ Clasificación asignada: <strong>${cedula}</strong>.<br>Antes de subir cada archivo, nómbralo comenzando por <strong>${prefijo}</strong>. Ejemplo: <strong>${prefijo}certificado_bancario.pdf</strong>`;
+    localStorage.setItem('cedulaCargaDocumentos',cedula);
+    window.open('https://drive.google.com/drive/folders/1YwrUEbCsCq8EIUFaKQ1zvhrC93zHonvh?usp=sharing','_blank','noopener,noreferrer');
   }
 
   function toggleNavMenu(){
