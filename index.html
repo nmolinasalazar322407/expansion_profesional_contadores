@@ -235,6 +235,7 @@
     .header-badge{width:100%;}
   }
 </style>
+
 </head>
 <body>
 
@@ -384,14 +385,14 @@
 
   <div id="tab-documentos" class="tab-panel">
     <div class="upload-card">
-      <h3>☁️ Cargar documentos en Drive</h3>
-      <p>Ingresa tu número de cédula. Crearemos (o abriremos) una carpeta privada en Drive con tu número para que subas ahí todos tus documentos. Solo tú recibes el enlace de tu carpeta.</p>
+      <h3>☁️ Enviar documentos de forma segura</h3>
+      <p>Ingresa tu número de cédula para abrir el portal de carga. Tus documentos se guardarán en una carpeta privada y no recibirás acceso directo a Drive.</p>
       <div class="upload-form">
         <div class="upload-field">
           <label for="cedula-documentos">Número de cédula (sin puntos ni espacios)</label>
           <input id="cedula-documentos" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="Ejemplo: 1234567890" aria-describedby="estado-carga">
         </div>
-        <button class="upload-btn" type="button" onclick="abrirCargaDrive()">Subir documentos</button>
+        <button class="upload-btn" type="button" onclick="abrirCargaDrive()">Continuar a la carga segura</button>
       </div>
       <div id="estado-carga" class="upload-status" role="status" aria-live="polite"></div>
     </div>
@@ -662,10 +663,9 @@
   // Pega aquí la URL /exec obtenida al desplegar google-apps-script/Code.gs.
   const DRIVE_FOLDER_API_URL='PEGAR_AQUI_URL_APPS_SCRIPT';
 
-  async function abrirCargaDrive(){
+  function abrirCargaDrive(){
     const input=document.getElementById('cedula-documentos');
     const estado=document.getElementById('estado-carga');
-    const boton=document.querySelector('.upload-btn');
     const cedula=input.value.replace(/\D/g,'');
     input.value=cedula;
     if(cedula.length<6||cedula.length>10){
@@ -679,39 +679,17 @@
       estado.textContent='La integración con Drive aún no está configurada. Contacta al administrador.';
       return;
     }
-    estado.className='upload-status visible';
-    estado.textContent='Preparando tu carpeta segura en Drive…';
-    boton.disabled=true;
-    try{
-      // Apps Script no expone encabezados CORS para fetch: JSONP (cargar un
-      // <script>) permite invocarlo desde el sitio estático sin exponer credenciales.
-      const resultado=await llamarDriveApi(cedula);
-      if(!resultado.ok)throw new Error(resultado.error||'No fue posible crear la carpeta.');
-      localStorage.setItem('cedulaCargaDocumentos',cedula);
-      estado.className='upload-status visible ok';
-      // No abrimos la pestaña automáticamente: tras un await el navegador
-      // bloquea el pop-up. Mostramos un enlace que el usuario pulsa (gesto directo).
-      estado.innerHTML=`✅ Tu carpeta <strong>${cedula}</strong> está ${resultado.created?'creada':'lista'}. `+
-        `<a class="upload-link" href="${resultado.folderUrl}" target="_blank" rel="noopener noreferrer">Abrir mi carpeta y subir documentos →</a>`;
-    }catch(error){
+    localStorage.setItem('cedulaCargaDocumentos',cedula);
+    const portal=window.open('about:blank','_blank');
+    if(!portal){
       estado.className='upload-status visible error';
-      estado.textContent='No se pudo preparar la carpeta: '+error.message;
-    }finally{
-      boton.disabled=false;
+      estado.textContent='El navegador bloqueó la nueva pestaña. Permite ventanas emergentes para continuar.';
+      return;
     }
-  }
-
-  function llamarDriveApi(cedula){
-    return new Promise((resolve,reject)=>{
-      const callback='driveFolderCallback_'+Date.now()+'_'+Math.random().toString(36).slice(2);
-      const script=document.createElement('script');
-      const limpiar=()=>{ delete window[callback]; script.remove(); };
-      const timeout=setTimeout(()=>{ limpiar(); reject(new Error('La solicitud tardó demasiado.')); },20000);
-      window[callback]=(respuesta)=>{ clearTimeout(timeout); limpiar(); resolve(respuesta); };
-      script.onerror=()=>{ clearTimeout(timeout); limpiar(); reject(new Error('No se pudo conectar con Drive.')); };
-      script.src=DRIVE_FOLDER_API_URL+'?cedula='+encodeURIComponent(cedula)+'&callback='+encodeURIComponent(callback);
-      document.head.appendChild(script);
-    });
+    portal.opener=null;
+    portal.location.replace(DRIVE_FOLDER_API_URL+'?cedula='+encodeURIComponent(cedula));
+    estado.className='upload-status visible ok';
+    estado.textContent='Se abrió el portal seguro en una nueva pestaña.';
   }
 
   function toggleNavMenu(){

@@ -1,39 +1,47 @@
-# Activar creación de carpetas en Google Drive
+# Activar el portal privado de carga documental
 
-Este Web App crea una carpeta por cédula dentro de una carpeta padre **privada**
-y comparte solo esa subcarpeta como enlace editable. Así cada contribuyente
-recibe únicamente el enlace de su carpeta y nadie puede ver las cédulas de los
-demás.
+Este Web App recibe archivos sin compartir carpetas con los usuarios. Crea una
+carpeta por cédula y mantiene todo el contenido privado para
+`nmolinasalazar@gmail.com`. También registra la autorización y envía un correo
+de confirmación al usuario.
 
-## Requisitos previos
+## Requisitos de seguridad
 
-- La cuenta que despliega debe tener permiso de **edición** sobre la carpeta
-  padre `1YwrUEbCsCq8EIUFaKQ1zvhrC93zHonvh`.
-- La carpeta padre debe quedar **privada** (no la compartas con "cualquiera con
-  el enlace"). El script comparte cada subcarpeta por separado.
-- El dominio de Google Workspace debe permitir compartir con "cualquier persona
-  con el enlace". Si el administrador lo bloquea, `setSharing` fallará y el
-  usuario no podrá subir archivos.
+- Inicia sesión en Google únicamente con `nmolinasalazar@gmail.com`.
+- La carpeta padre `1YwrUEbCsCq8EIUFaKQ1zvhrC93zHonvh` debe pertenecer a esa
+  misma cuenta y tener el acceso general **Restringido**.
+- No compartas la carpeta padre ni las carpetas individuales.
+- Activa la verificación en dos pasos de la cuenta.
 
-## Pasos
+El código comprueba la cuenta efectiva y el propietario de la carpeta. Si no
+son `nmolinasalazar@gmail.com`, detiene la carga.
 
-1. Abre <https://script.google.com> y crea un **Proyecto nuevo** con la cuenta
-   propietaria (o con edición) de la carpeta padre.
-2. Reemplaza el contenido de `Code.gs` por el de este directorio y guarda.
-3. Selecciona **Implementar → Nueva implementación → Aplicación web**.
-4. Configura:
-   - **Ejecutar como:** Yo (la cuenta dueña de la carpeta).
-   - **Quién tiene acceso:** Cualquier usuario.
-   Esto no da acceso general a tu Drive: el script solo crea o encuentra una
-   carpeta cuyo nombre sea una cédula válida (6–10 dígitos).
-5. Autoriza los permisos que solicite y copia la **URL que termina en `/exec`**.
-6. En `index.html`, reemplaza `PEGAR_AQUI_URL_APPS_SCRIPT` por esa URL.
-7. Publica el sitio de nuevo y prueba con una cédula:
-   - La primera solicitud **crea** la carpeta.
-   - Las siguientes **reutilizan** la misma carpeta.
+## Instalación
 
-## Actualizar el script más adelante
+1. Abre <https://script.google.com> usando `nmolinasalazar@gmail.com` y crea un
+   proyecto nuevo.
+2. Copia `Code.gs` en el archivo del mismo nombre.
+3. Crea un archivo HTML llamado exactamente `Upload` y copia `Upload.html`.
+4. Selecciona **Implementar → Nueva implementación → Aplicación web**.
+5. Configura **Ejecutar como: Yo** y **Quién tiene acceso: Cualquier usuario**.
+   Los visitantes acceden al portal, no a Drive.
+6. Autoriza Drive, Hojas de cálculo y envío de correo.
+7. Copia la URL terminada en `/exec` y reemplaza
+   `PEGAR_AQUI_URL_APPS_SCRIPT` en `index.html`.
+8. Publica `index.html` y realiza las pruebas de la siguiente sección.
 
-Si editas `Code.gs`, usa **Implementar → Administrar implementaciones →
-(editar) → Nueva versión**. La URL `/exec` se mantiene; no hace falta cambiar
-`index.html`.
+## Pruebas obligatorias
+
+1. Envía un PDF pequeño con un correo de prueba.
+2. Comprueba que se creó una sola carpeta con la cédula.
+3. En **Compartir**, confirma que el acceso general sea **Restringido** y que no
+   aparezcan personas distintas de `nmolinasalazar@gmail.com`.
+4. Repite la carga con la misma cédula: debe reutilizar la carpeta.
+5. Comprueba el correo de confirmación.
+6. Revisa `Registro privado de cargas documentales` dentro de la carpeta padre.
+7. Prueba un archivo mayor de 8 MB y uno no permitido: ambos deben rechazarse.
+
+## Actualizaciones
+
+Después de modificar `Code.gs` o `Upload.html`, abre **Implementar → Administrar
+implementaciones → Editar → Nueva versión**. La URL `/exec` se conserva.

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    :root{--azul:#00509e;--verde:#00865a;--gris:#f4f6f8;--borde:#d7dde4;--texto:#243244;--rojo:#b42318}
+    *{box-sizing:border-box}body{margin:0;background:var(--gris);font-family:Arial,sans-serif;color:var(--texto)}
+    main{max-width:720px;margin:24px auto;padding:0 16px}.card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 8px 28px #001b4420}
+    h1{color:var(--azul);font-size:1.5rem;margin:0 0 8px}.intro{line-height:1.55;margin-bottom:22px}
+    label{display:block;font-weight:700;font-size:.9rem;margin:15px 0 6px}input{width:100%;padding:12px;border:2px solid var(--borde);border-radius:8px;font:inherit}
+    input:focus{outline:none;border-color:var(--azul)}.aviso{background:#eef6ff;border-left:4px solid var(--azul);padding:16px;margin-top:20px;border-radius:8px;font-size:.86rem;line-height:1.55}
+    .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.check input{width:auto;margin-top:3px}.nota{font-size:.78rem;color:#5d6978}
+    button{width:100%;margin-top:20px;border:0;border-radius:9px;background:var(--azul);color:#fff;padding:13px;font-weight:700;font-size:1rem;cursor:pointer}
+    button:disabled{opacity:.55;cursor:not-allowed}.estado{display:none;margin-top:16px;padding:13px;border-radius:8px;line-height:1.45}.estado.visible{display:block}.error{background:#fff0ef;color:var(--rojo)}.ok{background:#eaf8f2;color:#086946}.progreso{font-size:.85rem;margin-top:10px}
+  </style>
+</head>
+<body>
+<main><section class="card">
+  <h1>Carga segura de documentos</h1>
+  <p class="intro">Completa tus datos y adjunta los soportes. No tendrás acceso directo a Drive; los archivos serán recibidos en una carpeta privada.</p>
+  <form id="formulario">
+    <label for="nombre">Nombre completo</label>
+    <input id="nombre" required maxlength="120" autocomplete="name">
+    <label for="cedula">Número de cédula</label>
+    <input id="cedula" required inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" value="<?= cedulaInicial ?>">
+    <label for="correo">Correo para recibir la confirmación</label>
+    <input id="correo" required type="email" maxlength="150" autocomplete="email">
+    <label for="archivos">Documentos (PDF, JPG, PNG, Word o Excel; máximo 8 MB cada uno)</label>
+    <input id="archivos" required type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx">
+    <div class="aviso">
+      <strong>Autorización para el tratamiento de datos personales</strong>
+      <p>Autorizo de manera previa, expresa e informada a Expansión para recolectar, almacenar, consultar, utilizar, actualizar y conservar la información incluida en estos documentos, exclusivamente para la elaboración y gestión de mi declaración de renta. Conozco mis derechos a consultar, actualizar, rectificar y, cuando proceda, solicitar la supresión de mis datos o revocar esta autorización mediante el correo <strong>info@expansion.com.co</strong>.</p>
+      <label class="check"><input id="consentimiento" type="checkbox" required> <span>He leído este aviso y autorizo el tratamiento de mis datos personales para la finalidad informada.</span></label>
+    </div>
+    <p class="nota">No adjuntes contraseñas ni información que no sea necesaria para el trámite.</p>
+    <button id="enviar" type="submit">Autorizar y enviar documentos</button>
+  </form>
+  <div id="estado" class="estado" role="status" aria-live="polite"></div>
+  <div id="progreso" class="progreso"></div>
+</section></main>
+<script>
+  const form=document.getElementById('formulario'),estado=document.getElementById('estado'),progreso=document.getElementById('progreso'),boton=document.getElementById('enviar');
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    const archivos=[...document.getElementById('archivos').files];
+    if(!archivos.length)return mostrarError('Adjunta al menos un documento.');
+    if(archivos.some(f=>f.size>8*1024*1024))return mostrarError('Cada archivo debe pesar máximo 8 MB.');
+    boton.disabled=true; estado.className='estado visible'; estado.textContent='Preparando la carga segura…'; progreso.textContent='';
+    try{
+      const datos={nombre:document.getElementById('nombre').value,cedula:document.getElementById('cedula').value,correo:document.getElementById('correo').value,consentimiento:document.getElementById('consentimiento').checked};
+      const sesion=await ejecutar('prepararCarga',datos);
+      for(let i=0;i<archivos.length;i++){
+        progreso.textContent=`Cargando ${i+1} de ${archivos.length}: ${archivos[i].name}`;
+        const data=await leerBase64(archivos[i]);
+        await ejecutar('cargarArchivo',sesion.token,{nombre:archivos[i].name,mimeType:archivos[i].type,base64:data});
+      }
+      await ejecutar('finalizarCarga',sesion.token);
+      form.reset(); progreso.textContent=''; estado.className='estado visible ok';
+      estado.textContent='Documentos recibidos correctamente. Enviamos una confirmación al correo registrado.';
+    }catch(error){mostrarError(error.message||String(error));}finally{boton.disabled=false;}
+  });
+  function ejecutar(nombre,...args){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(err=>reject(new Error(err.message||err)))[nombre](...args));}
+  function leerBase64(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=()=>reject(new Error('No se pudo leer '+file.name));r.readAsDataURL(file);});}
+  function mostrarError(msg){estado.className='estado visible error';estado.textContent=msg;progreso.textContent='';}
+</script>
+</body>
+</html>
