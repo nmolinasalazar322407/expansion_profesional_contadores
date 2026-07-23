@@ -75,8 +75,15 @@
     .hero{background:linear-gradient(145deg,#fff,#edf7ff);border:1px solid var(--borde);border-radius:24px;padding:clamp(28px,5vw,54px);box-shadow:var(--sombra);display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:center}
     .hero h2{font-size:clamp(1.85rem,5vw,3.2rem);color:var(--azul-oscuro);margin:0 0 14px;letter-spacing:-.03em}
     .hero p{font-size:1.05rem;color:var(--texto-sec);margin:0;max-width:720px}
-    .hero-note{background:#fff;border:1px solid var(--borde);border-left:5px solid var(--verde);border-radius:14px;padding:20px}
-    .hero-note strong{display:block;color:var(--verde);font-size:1.05rem;margin-bottom:5px}
+    details.review-tooltip-wrap{position:relative;justify-self:end;align-self:start;border:0;background:transparent;margin:0;overflow:visible}
+    summary.review-trigger{min-height:44px;display:inline-flex;align-items:center;justify-content:flex-start;gap:9px;border:1px solid #9cc9af;border-radius:999px;background:#fff;color:var(--verde);padding:9px 14px;font-weight:800;cursor:pointer;box-shadow:0 5px 16px rgba(6,63,119,.08)}
+    summary.review-trigger::after{content:none}
+    details.review-tooltip-wrap[open] summary.review-trigger{border-bottom:1px solid var(--verde);background:var(--verde-claro)}
+    .review-trigger:hover{background:var(--verde-claro);border-color:var(--verde)}
+    .review-dot{width:10px;height:10px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px var(--verde-claro)}
+    .review-tooltip{position:absolute;z-index:20;right:0;top:calc(100% + 10px);width:min(330px,82vw);background:var(--texto);color:#fff;border-radius:12px;padding:14px 16px;font-size:.84rem;line-height:1.55;box-shadow:0 12px 30px rgba(9,25,45,.25);opacity:0;visibility:hidden;transform:translateY(-5px);pointer-events:none;transition:opacity .16s,transform .16s,visibility .16s}
+    .review-tooltip::before{content:'';position:absolute;right:26px;bottom:100%;border:7px solid transparent;border-bottom-color:var(--texto)}
+    .review-tooltip-wrap:hover .review-tooltip,.review-tooltip-wrap:focus-within .review-tooltip,.review-tooltip-wrap[open] .review-tooltip{opacity:1;visibility:visible;transform:none}
     .task-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0}
     .task-card,.card{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);box-shadow:var(--sombra)}
     .task-card{padding:24px;display:flex;flex-direction:column;align-items:flex-start}
@@ -180,6 +187,9 @@
     @media(max-width:900px){
       .task-grid,.trust-row,.sanction-overview{grid-template-columns:1fr}
       .hero{grid-template-columns:1fr}
+      details.review-tooltip-wrap{justify-self:start}
+      .review-tooltip{left:0;right:auto}
+      .review-tooltip::before{left:26px;right:auto}
       .process-grid{grid-template-columns:repeat(2,1fr)}
     }
     @media(max-width:760px){
@@ -264,10 +274,10 @@
           <h2 id="heading-inicio" tabindex="-1">Resuelve primero lo más importante de tu declaración</h2>
           <p>Confirma si debes declarar, consulta tu fecha límite y envía tus documentos de manera segura. La información detallada queda disponible cuando la necesites.</p>
         </div>
-        <div class="hero-note">
-          <strong>Información revisada</strong>
-          Contenido tributario contrastado con fuentes oficiales de la DIAN el 22 de julio de 2026.
-        </div>
+        <details class="review-tooltip-wrap">
+          <summary class="review-trigger"><span class="review-dot" aria-hidden="true"></span>Información revisada <span aria-hidden="true">ⓘ</span></summary>
+          <div class="review-tooltip" role="tooltip">Contenido tributario contrastado con fuentes oficiales de la DIAN el 22 de julio de 2026.</div>
+        </details>
       </div>
 
       <div class="task-grid" aria-label="Tareas principales">
