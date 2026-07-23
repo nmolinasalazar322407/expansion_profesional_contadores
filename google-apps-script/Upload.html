@@ -4,66 +4,209 @@
   <base target="_top">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Carga segura de documentos | Expansión</title>
   <style>
-    :root{--azul:#00509e;--verde:#00865a;--gris:#f4f6f8;--borde:#d7dde4;--texto:#243244;--rojo:#b42318}
-    *{box-sizing:border-box}body{margin:0;background:var(--gris);font-family:Arial,sans-serif;color:var(--texto)}
-    main{max-width:720px;margin:24px auto;padding:0 16px}.card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 8px 28px #001b4420}
-    h1{color:var(--azul);font-size:1.5rem;margin:0 0 8px}.intro{line-height:1.55;margin-bottom:22px}
-    label{display:block;font-weight:700;font-size:.9rem;margin:15px 0 6px}input{width:100%;padding:12px;border:2px solid var(--borde);border-radius:8px;font:inherit}
-    input:focus{outline:none;border-color:var(--azul)}.aviso{background:#eef6ff;border-left:4px solid var(--azul);padding:16px;margin-top:20px;border-radius:8px;font-size:.86rem;line-height:1.55}
-    .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.check input{width:auto;margin-top:3px}.nota{font-size:.78rem;color:#5d6978}
-    button{width:100%;margin-top:20px;border:0;border-radius:9px;background:var(--azul);color:#fff;padding:13px;font-weight:700;font-size:1rem;cursor:pointer}
-    button:disabled{opacity:.55;cursor:not-allowed}.estado{display:none;margin-top:16px;padding:13px;border-radius:8px;line-height:1.45}.estado.visible{display:block}.error{background:#fff0ef;color:var(--rojo)}.ok{background:#eaf8f2;color:#086946}.progreso{font-size:.85rem;margin-top:10px}
+    :root{--azul:#0757a5;--azul-oscuro:#063f77;--azul-claro:#eaf3fc;--verde:#13733f;--verde-claro:#eaf7ef;--gris:#f3f6fa;--borde:#d7e0ea;--texto:#273242;--texto-sec:#536174;--rojo:#b42318;--rojo-claro:#fff0ef}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--gris);font-family:Arial,sans-serif;color:var(--texto);line-height:1.5}
+    button,input{font:inherit}
+    :focus-visible{outline:3px solid #f5a623;outline-offset:3px}
+    main{max-width:760px;margin:24px auto;padding:0 16px 40px}
+    .card{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:clamp(20px,5vw,34px);box-shadow:0 10px 30px rgba(6,63,119,.1)}
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:20px;color:var(--azul-oscuro);font-weight:700}
+    .brand-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--verde),var(--azul));display:grid;place-items:center;color:#fff;font-size:1.25rem;font-weight:800}
+    h1{color:var(--azul-oscuro);font-size:clamp(1.5rem,5vw,2rem);line-height:1.2;margin:0 0 8px}
+    .intro{color:var(--texto-sec);margin:0 0 24px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 24px;padding:0;list-style:none}
+    .steps li{background:var(--gris);border-radius:9px;padding:9px;text-align:center;color:var(--texto-sec);font-size:.78rem;font-weight:700}
+    .steps li:first-child,.steps li:nth-child(2){background:var(--azul-claro);color:var(--azul)}
+    .section-title{display:flex;gap:10px;align-items:center;color:var(--azul-oscuro);font-size:1.05rem;margin:24px 0 12px}
+    .step-number{width:30px;height:30px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font-size:.86rem;flex:0 0 auto}
+    label{display:block;font-weight:700;font-size:.9rem;margin:15px 0 6px}
+    input[type="text"],input[type="email"]{width:100%;min-height:46px;padding:11px 12px;border:2px solid var(--borde);border-radius:9px;color:var(--texto)}
+    input:focus{border-color:var(--azul);outline:3px solid rgba(7,87,165,.14)}
+    .help{font-size:.78rem;color:var(--texto-sec);margin:5px 0 0}
+    .drop-zone{border:2px dashed #9db6cf;border-radius:12px;padding:18px;background:var(--azul-claro);margin-top:8px}
+    input[type="file"]{width:100%;min-height:44px}
+    .file-list{display:grid;gap:8px;margin-top:12px}
+    .file-item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--borde);border-radius:9px;padding:10px 12px}
+    .file-item strong{display:block;font-size:.87rem;overflow-wrap:anywhere}
+    .file-item span{font-size:.76rem;color:var(--texto-sec)}
+    .file-item.uploaded{background:var(--verde-claro);border-color:#8dc7a5}
+    .remove-file{min-width:44px;min-height:44px;border:0;background:var(--rojo-claro);color:var(--rojo);border-radius:8px;font-weight:700;cursor:pointer}
+    .privacy{background:var(--azul-claro);border-left:5px solid var(--azul);padding:16px;margin-top:22px;border-radius:10px;font-size:.86rem}
+    .privacy p{margin:7px 0}
+    .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;cursor:pointer}
+    .check input{width:20px;height:20px;accent-color:var(--verde);flex:0 0 auto;margin-top:2px}
+    .note{font-size:.78rem;color:var(--texto-sec)}
+    .primary{width:100%;min-height:48px;margin-top:20px;border:2px solid var(--azul);border-radius:10px;background:var(--azul);color:#fff;padding:11px 16px;font-weight:700;cursor:pointer}
+    .primary:hover{background:var(--azul-oscuro);border-color:var(--azul-oscuro)}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .state{display:none;margin-top:16px;padding:14px;border-radius:10px;line-height:1.45}
+    .state.visible{display:block}
+    .state.error{background:var(--rojo-claro);color:var(--rojo);border-left:4px solid var(--rojo)}
+    .state.ok{background:var(--verde-claro);color:#0b5a30;border-left:4px solid var(--verde)}
+    .progress-wrap{display:none;margin-top:14px}
+    .progress-wrap.visible{display:block}
+    progress{width:100%;height:16px;accent-color:var(--verde)}
+    .progress-text{font-size:.83rem;color:var(--texto-sec);margin-top:5px}
+    .receipt-list{margin:9px 0 0;padding-left:22px;color:var(--texto)}
+    .close-tab{display:none;width:100%;min-height:46px;margin-top:12px;border:2px solid var(--azul);border-radius:10px;background:#fff;color:var(--azul);font-weight:700;cursor:pointer}
+    .close-tab.visible{display:block}
+    @media(max-width:520px){
+      main{margin:0;padding:0}
+      .card{border-radius:0;min-height:100vh;border:0}
+      .steps{grid-template-columns:1fr}
+      .steps li{display:none}
+      .steps li:nth-child(2){display:block}
+    }
   </style>
 </head>
 <body>
-<main><section class="card">
-  <h1>Carga segura de documentos</h1>
-  <p class="intro">Completa tus datos y adjunta los soportes. No tendrás acceso directo a Drive; los archivos serán recibidos en una carpeta privada.</p>
-  <form id="formulario">
-    <label for="nombre">Nombre completo</label>
-    <input id="nombre" required maxlength="120" autocomplete="name">
-    <label for="cedula">Número de cédula</label>
-    <input id="cedula" required inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" value="<?= cedulaInicial ?>">
-    <label for="correo">Correo para recibir la confirmación</label>
-    <input id="correo" required type="email" maxlength="150" autocomplete="email">
-    <label for="archivos">Documentos (PDF, JPG, PNG, Word o Excel; máximo 8 MB cada uno)</label>
-    <input id="archivos" required type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx">
-    <div class="aviso">
-      <strong>Autorización para el tratamiento de datos personales</strong>
-      <p>Autorizo de manera previa, expresa e informada a Expansión para recolectar, almacenar, consultar, utilizar, actualizar y conservar la información incluida en estos documentos, exclusivamente para la elaboración y gestión de mi declaración de renta. Conozco mis derechos a consultar, actualizar, rectificar y, cuando proceda, solicitar la supresión de mis datos o revocar esta autorización mediante el correo <strong>info@expansion.com.co</strong>.</p>
-      <label class="check"><input id="consentimiento" type="checkbox" required> <span>He leído este aviso y autorizo el tratamiento de mis datos personales para la finalidad informada.</span></label>
+<main>
+  <section class="card" aria-labelledby="page-title">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">e</span> Expansión</div>
+    <h1 id="page-title">Carga segura de documentos</h1>
+    <p class="intro">Completa tus datos, revisa los archivos seleccionados y envíalos. Al finalizar verás un comprobante con los nombres recibidos.</p>
+    <ol class="steps" aria-label="Proceso de carga"><li>1. Datos</li><li>2. Archivos</li><li>3. Confirmación</li></ol>
+
+    <form id="formulario" novalidate>
+      <h2 class="section-title"><span class="step-number">1</span>Tus datos</h2>
+      <label for="nombre">Nombre completo</label>
+      <input id="nombre" type="text" required maxlength="120" autocomplete="name">
+
+      <label for="cedula">Número de cédula</label>
+      <input id="cedula" type="text" required inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" autocomplete="off" aria-describedby="cedula-help">
+      <p class="help" id="cedula-help">Entre 6 y 10 dígitos, sin puntos ni espacios.</p>
+
+      <label for="correo">Correo para recibir la confirmación</label>
+      <input id="correo" required type="email" maxlength="150" autocomplete="email">
+
+      <h2 class="section-title"><span class="step-number">2</span>Documentos</h2>
+      <label for="archivos">Selecciona uno o varios archivos</label>
+      <div class="drop-zone">
+        <input id="archivos" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx" aria-describedby="file-help file-summary">
+        <p class="help" id="file-help">PDF, JPG, PNG, Word o Excel. Máximo 8 MB por archivo.</p>
+      </div>
+      <div id="file-summary" class="help" role="status" aria-live="polite">Aún no has seleccionado archivos.</div>
+      <div id="file-list" class="file-list"></div>
+
+      <div class="privacy">
+        <strong>Autorización para el tratamiento de datos personales</strong>
+        <p>Autorizo de manera previa, expresa e informada a Expansión para recolectar, almacenar, consultar, utilizar, actualizar y conservar la información incluida en estos documentos exclusivamente para elaborar y gestionar mi declaración de renta.</p>
+        <p>Puedo consultar, actualizar, rectificar o, cuando proceda, solicitar la supresión de mis datos o revocar esta autorización mediante <strong>info@expansion.com.co</strong>.</p>
+        <label class="check"><input id="consentimiento" type="checkbox" required><span>He leído este aviso y autorizo el tratamiento de mis datos para la finalidad informada.</span></label>
+      </div>
+      <p class="note">No adjuntes contraseñas ni información que no sea necesaria para el trámite.</p>
+      <button class="primary" id="enviar" type="submit">Autorizar y enviar documentos</button>
+    </form>
+
+    <div id="estado" class="state" role="status" aria-live="polite" tabindex="-1"></div>
+    <div id="progress-wrap" class="progress-wrap" aria-live="polite">
+      <progress id="progress-bar" value="0" max="1"></progress>
+      <div id="progreso" class="progress-text"></div>
     </div>
-    <p class="nota">No adjuntes contraseñas ni información que no sea necesaria para el trámite.</p>
-    <button id="enviar" type="submit">Autorizar y enviar documentos</button>
-  </form>
-  <div id="estado" class="estado" role="status" aria-live="polite"></div>
-  <div id="progreso" class="progreso"></div>
-</section></main>
+    <button class="close-tab" id="close-tab" type="button">Cerrar esta pestaña y volver</button>
+  </section>
+</main>
 <script>
-  const form=document.getElementById('formulario'),estado=document.getElementById('estado'),progreso=document.getElementById('progreso'),boton=document.getElementById('enviar');
-  form.addEventListener('submit',async function(e){
-    e.preventDefault();
-    const archivos=[...document.getElementById('archivos').files];
-    if(!archivos.length)return mostrarError('Adjunta al menos un documento.');
-    if(archivos.some(f=>f.size>8*1024*1024))return mostrarError('Cada archivo debe pesar máximo 8 MB.');
-    boton.disabled=true; estado.className='estado visible'; estado.textContent='Preparando la carga segura…'; progreso.textContent='';
-    try{
-      const datos={nombre:document.getElementById('nombre').value,cedula:document.getElementById('cedula').value,correo:document.getElementById('correo').value,consentimiento:document.getElementById('consentimiento').checked};
-      const sesion=await ejecutar('prepararCarga',datos);
-      for(let i=0;i<archivos.length;i++){
-        progreso.textContent=`Cargando ${i+1} de ${archivos.length}: ${archivos[i].name}`;
-        const data=await leerBase64(archivos[i]);
-        await ejecutar('cargarArchivo',sesion.token,{nombre:archivos[i].name,mimeType:archivos[i].type,base64:data});
-      }
-      await ejecutar('finalizarCarga',sesion.token);
-      form.reset(); progreso.textContent=''; estado.className='estado visible ok';
-      estado.textContent='Documentos recibidos correctamente. Enviamos una confirmación al correo registrado.';
-    }catch(error){mostrarError(error.message||String(error));}finally{boton.disabled=false;}
+  const MAX_BYTES=8*1024*1024;
+  const ALLOWED_EXTENSIONS=['pdf','jpg','jpeg','png','doc','docx','xls','xlsx'];
+  const form=document.getElementById('formulario');
+  const fileInput=document.getElementById('archivos');
+  const fileList=document.getElementById('file-list');
+  const fileSummary=document.getElementById('file-summary');
+  const state=document.getElementById('estado');
+  const progressWrap=document.getElementById('progress-wrap');
+  const progressBar=document.getElementById('progress-bar');
+  const progressText=document.getElementById('progreso');
+  const submitButton=document.getElementById('enviar');
+  const closeTab=document.getElementById('close-tab');
+  let selectedFiles=[];
+
+  fileInput.addEventListener('change',()=>{
+    const incoming=[...fileInput.files];
+    const invalid=incoming.find(file=>{
+      const ext=file.name.split('.').pop().toLowerCase();
+      return !ALLOWED_EXTENSIONS.includes(ext)||file.size>MAX_BYTES;
+    });
+    if(invalid){
+      showError(invalid.size>MAX_BYTES?'El archivo “'+invalid.name+'” supera 8 MB.':'El tipo de archivo “'+invalid.name+'” no está permitido.');
+      fileInput.value='';
+      return;
+    }
+    selectedFiles=incoming;
+    renderFiles();
+    clearState();
   });
-  function ejecutar(nombre,...args){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(err=>reject(new Error(err.message||err)))[nombre](...args));}
-  function leerBase64(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=()=>reject(new Error('No se pudo leer '+file.name));r.readAsDataURL(file);});}
-  function mostrarError(msg){estado.className='estado visible error';estado.textContent=msg;progreso.textContent='';}
+
+  function renderFiles(){
+    fileList.innerHTML='';
+    fileSummary.textContent=selectedFiles.length?selectedFiles.length+' archivo(s) listo(s) para revisar.':'Aún no has seleccionado archivos.';
+    selectedFiles.forEach((file,index)=>{
+      const item=document.createElement('div');
+      item.className='file-item';
+      item.dataset.index=String(index);
+      const info=document.createElement('div');
+      const name=document.createElement('strong');
+      name.textContent=file.name;
+      const meta=document.createElement('span');
+      meta.textContent=formatSize(file.size)+' · Pendiente';
+      info.append(name,meta);
+      const remove=document.createElement('button');
+      remove.className='remove-file';remove.type='button';remove.textContent='Quitar';
+      remove.setAttribute('aria-label','Quitar '+file.name);
+      remove.addEventListener('click',()=>{selectedFiles.splice(index,1);fileInput.value='';renderFiles();});
+      item.append(info,remove);fileList.appendChild(item);
+    });
+  }
+
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const cedula=document.getElementById('cedula');
+    cedula.value=cedula.value.replace(/\D/g,'');
+    if(document.getElementById('nombre').value.trim().length<3)return showError('Ingresa tu nombre completo.');
+    if(!/^\d{6,10}$/.test(cedula.value))return showError('La cédula debe contener entre 6 y 10 dígitos.');
+    if(!document.getElementById('correo').checkValidity())return showError('Ingresa un correo válido para recibir la confirmación.');
+    if(!selectedFiles.length)return showError('Selecciona al menos un documento.');
+    if(!document.getElementById('consentimiento').checked)return showError('Debes autorizar el tratamiento de datos para continuar.');
+
+    submitButton.disabled=true;
+    [...fileList.querySelectorAll('.remove-file')].forEach(button=>button.disabled=true);
+    state.className='state visible';state.textContent='Preparando la carga segura…';
+    progressWrap.className='progress-wrap visible';progressBar.max=selectedFiles.length;progressBar.value=0;progressText.textContent='';
+    try{
+      const data={nombre:document.getElementById('nombre').value.trim(),cedula:cedula.value,correo:document.getElementById('correo').value.trim(),consentimiento:true};
+      const session=await runServer('prepararCarga',data);
+      for(let index=0;index<selectedFiles.length;index++){
+        const file=selectedFiles[index];
+        progressText.textContent='Cargando '+(index+1)+' de '+selectedFiles.length+': '+file.name;
+        const base64=await readBase64(file);
+        await runServer('cargarArchivo',session.token,{nombre:file.name,mimeType:file.type,base64});
+        progressBar.value=index+1;
+        const item=fileList.querySelector('[data-index="'+index+'"]');
+        if(item){item.classList.add('uploaded');item.querySelector('span').textContent=formatSize(file.size)+' · Recibido';}
+      }
+      const receipt=await runServer('finalizarCarga',session.token);
+      const names=(receipt.archivos||selectedFiles.map(file=>file.name));
+      state.className='state visible ok';
+      state.innerHTML='<strong>Documentos recibidos correctamente</strong><p>Enviamos la confirmación al correo registrado. Archivos recibidos:</p><ul class="receipt-list"></ul>';
+      const list=state.querySelector('.receipt-list');
+      names.forEach(name=>{const li=document.createElement('li');li.textContent=name;list.appendChild(li);});
+      form.reset();selectedFiles=[];fileList.innerHTML='';fileSummary.textContent='Carga finalizada.';
+      progressText.textContent='Carga completa: '+names.length+' archivo(s).';
+      closeTab.className='close-tab visible';
+      state.focus();
+    }catch(error){showError(error.message||String(error));}
+    finally{submitButton.disabled=false;[...fileList.querySelectorAll('.remove-file')].forEach(button=>button.disabled=false);}
+  });
+
+  closeTab.addEventListener('click',()=>window.close());
+  function runServer(name,...args){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(error=>reject(new Error(error.message||error)))[name](...args));}
+  function readBase64(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(new Error('No se pudo leer '+file.name));reader.readAsDataURL(file);});}
+  function formatSize(bytes){return bytes<1024*1024?Math.ceil(bytes/1024)+' KB':(bytes/1024/1024).toFixed(1)+' MB';}
+  function showError(message){state.className='state visible error';state.textContent=message;state.focus();}
+  function clearState(){state.className='state';state.textContent='';}
 </script>
 </body>
 </html>
