@@ -1,623 +1,789 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Declaración de Renta 2025 – Personas Naturales</title>
-<style>
-  :root {
-    --amarillo:#FCD116; --azul:#003893; --rojo:#CE1126; --verde:#1a7a4a;
-    --verde-claro:#e8f5ee; --naranja:#e07b00; --naranja-claro:#fff3e0;
-    --rojo-claro:#fdecea; --azul-claro:#e8eef8; --gris:#f4f6f9;
-    --gris-medio:#dce3ed; --texto:#1a2340; --texto-sec:#4a5568;
-    --sombra:0 4px 20px rgba(0,56,147,0.10); --radio:12px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Segoe UI',Arial,sans-serif;background:#edf1f7;color:var(--texto);min-height:100vh;}
-  .header{background:linear-gradient(135deg,var(--azul) 0%,#001f5c 100%);color:white;}
-  .header-bandera{display:flex;height:6px;}
-  .header-bandera span{flex:1;}
-  .header-bandera .am{background:var(--amarillo);flex:2;}
-  .header-bandera .az{background:var(--azul);}
-  .header-bandera .ro{background:var(--rojo);}
-  .header-content{display:flex;align-items:center;justify-content:space-between;padding:28px 40px 24px;gap:20px;flex-wrap:wrap;}
-  .header-logo{display:flex;align-items:center;gap:16px;}
-  .escudo{width:58px;height:58px;background:var(--amarillo);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 14px rgba(0,0,0,0.3);}
-  .header-title h1{font-size:1.55rem;font-weight:700;line-height:1.2;}
-  .header-title p{font-size:0.88rem;opacity:0.8;margin-top:4px;}
-  .header-badge{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);border-radius:40px;padding:10px 22px;text-align:center;}
-  .header-badge .ano{font-size:2rem;font-weight:800;line-height:1;}
-  .header-badge .sub{font-size:0.75rem;opacity:0.8;}
-  .buscar-box{background:var(--amarillo);padding:16px 40px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
-  .buscar-box label{font-weight:700;color:var(--azul);font-size:0.95rem;white-space:nowrap;}
-  .buscar-box input{padding:9px 16px;border:2px solid var(--azul);border-radius:8px;font-size:1rem;width:130px;font-weight:600;outline:none;color:var(--azul);}
-  .buscar-box input:focus{border-color:var(--rojo);}
-  #resultado-busqueda{font-weight:700;font-size:1rem;color:var(--azul);background:white;padding:8px 18px;border-radius:8px;border-left:4px solid var(--rojo);min-width:220px;display:none;}
-  #resultado-busqueda.visible{display:block;}
-  .guia-cc{background:#fffbe6;border-top:2px dashed #e0a800;padding:10px 40px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-  .guia-flecha-ico{font-size:1.3rem;}
-  .guia-flecha-txt{font-size:0.88rem;color:var(--azul);}
-  .guia-ej{font-size:0.82rem;color:var(--texto-sec);background:white;border-radius:20px;padding:3px 14px;border:1px solid var(--gris-medio);}
-  .tabs-wrapper{background:white;border-bottom:3px solid var(--gris-medio);padding:0 40px;overflow-x:auto;white-space:nowrap;}
-  .tabs{display:inline-flex;gap:4px;}
-  .tab-btn{background:none;border:none;padding:16px 22px 14px;font-size:0.92rem;font-weight:600;color:var(--texto-sec);cursor:pointer;border-bottom:3px solid transparent;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;position:relative;top:3px;white-space:nowrap;}
-  .tab-btn:hover{color:var(--azul);background:var(--gris);}
-  .tab-btn.active{color:var(--azul);border-bottom-color:var(--azul);background:var(--azul-claro);border-radius:10px 10px 0 0;}
-  .tab-icon{font-size:1.1rem;}
-  .main{max-width:1100px;margin:30px auto;padding:0 20px 60px;}
-  .tab-panel{display:none;animation:fadeIn 0.3s ease;}
-  .tab-panel.active{display:block;}
-  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
-  .card{background:white;border-radius:var(--radio);box-shadow:var(--sombra);padding:28px 32px;margin-bottom:22px;}
-  .card-title{font-size:1.15rem;font-weight:700;color:var(--azul);margin-bottom:18px;display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--gris-medio);padding-bottom:12px;}
-  .umbrales-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
-  .umbral-item{background:var(--gris);border-radius:10px;padding:18px 20px;border-left:4px solid var(--azul);transition:transform 0.15s;}
-  .umbral-item:hover{transform:translateY(-2px);}
-  .umbral-item .uvt{font-size:1.5rem;font-weight:800;color:var(--azul);}
-  .umbral-item .valor{font-size:1rem;font-weight:700;color:var(--rojo);margin:4px 0 8px;}
-  .umbral-item .desc{font-size:0.82rem;color:var(--texto-sec);line-height:1.4;}
-  .umbral-item:nth-child(1){border-left-color:var(--azul);}
-  .umbral-item:nth-child(2){border-left-color:var(--verde);}
-  .umbral-item:nth-child(3){border-left-color:var(--naranja);}
-  .umbral-item:nth-child(4){border-left-color:var(--rojo);}
-  .umbral-item:nth-child(5){border-left-color:#7c3aed;}
-  .alert-box{background:var(--amarillo);border-radius:10px;padding:16px 20px;font-size:0.9rem;color:var(--azul);font-weight:600;display:flex;align-items:flex-start;gap:10px;margin-top:16px;}
-  .no-obligado-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:4px;}
-  .no-obligado-item{background:var(--verde-claro);border-radius:8px;padding:12px 16px;font-size:0.88rem;color:var(--texto);display:flex;align-items:flex-start;gap:10px;border-left:3px solid var(--verde);}
-  .no-obligado-item .ico{font-size:1.1rem;flex-shrink:0;}
-  .table-responsive{overflow-x:auto;}
-  .venc-table{width:100%;border-collapse:collapse;font-size:0.9rem;}
-  .venc-table th{background:var(--azul);color:white;padding:12px 16px;text-align:left;font-weight:600;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.5px;}
-  .venc-table th:first-child{border-radius:8px 0 0 0;}
-  .venc-table th:last-child{border-radius:0 8px 0 0;}
-  .venc-table td{padding:10px 16px;border-bottom:1px solid var(--gris-medio);}
-  .venc-table tr:last-child td{border-bottom:none;}
-  .venc-table tr:hover td{background:var(--azul-claro);}
-  .mes-tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:0.78rem;font-weight:700;}
-  .mes-agosto{background:#dbeafe;color:#1e40af;}
-  .mes-sept{background:#dcfce7;color:#15803d;}
-  .mes-oct{background:#fef9c3;color:#854d0e;}
-  .highlight-row td{background:#fff9e6!important;font-weight:700;}
-  .cc-num{font-weight:700;color:var(--azul);font-size:1rem;}
-  .progreso-fecha{margin:16px 0;}
-  .progreso-label{font-size:0.85rem;color:var(--texto-sec);margin-bottom:6px;display:flex;justify-content:space-between;}
-  .progreso-bar-outer{background:var(--gris-medio);border-radius:20px;height:10px;overflow:hidden;}
-  .progreso-bar-inner{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--verde) 0%,var(--amarillo) 70%,var(--rojo) 100%);transition:width 0.5s;}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
-  .chip{padding:5px 14px;border-radius:20px;font-size:0.82rem;font-weight:600;}
-  .docs-section{margin-bottom:24px;}
-  .docs-section-title{font-size:1rem;font-weight:700;color:white;background:var(--azul);padding:10px 18px;border-radius:8px 8px 0 0;display:flex;align-items:center;gap:8px;}
-  .docs-list{border:2px solid var(--gris-medio);border-radius:0 0 8px 8px;overflow:hidden;}
-  .docs-list li{list-style:none;padding:11px 18px 11px 16px;border-bottom:1px solid var(--gris-medio);display:flex;align-items:flex-start;gap:12px;font-size:0.88rem;line-height:1.5;color:var(--texto);transition:background 0.15s;}
-  .docs-list li:last-child{border-bottom:none;}
-  .docs-list li:hover{background:var(--gris);}
-  .doc-num{background:var(--azul);color:white;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0;margin-top:1px;}
-  .docs-section:nth-child(2) .docs-section-title{background:var(--verde);}
-  .docs-section:nth-child(2) .doc-num{background:var(--verde);}
-  .docs-section:nth-child(3) .docs-section-title{background:var(--naranja);}
-  .docs-section:nth-child(3) .doc-num{background:var(--naranja);}
-  .docs-section:nth-child(4) .docs-section-title{background:#7c3aed;}
-  .docs-section:nth-child(4) .doc-num{background:#7c3aed;}
-  .sancion-card{border-radius:var(--radio);overflow:hidden;margin-bottom:20px;box-shadow:var(--sombra);}
-  .sancion-header{padding:16px 24px;font-weight:700;font-size:1rem;color:white;display:flex;align-items:center;gap:10px;}
-  .sancion-body{background:white;padding:20px 24px;}
-  .sancion-body p{font-size:0.9rem;line-height:1.7;color:var(--texto-sec);margin-bottom:10px;}
-  .sancion-body p:last-child{margin-bottom:0;}
-  .sancion-body strong{color:var(--texto);}
-  .sancion-rojo .sancion-header{background:var(--rojo);}
-  .sancion-rojo .sancion-body{border:2px solid #f8d0d0;border-top:none;border-radius:0 0 var(--radio) var(--radio);}
-  .sancion-naranja .sancion-header{background:var(--naranja);}
-  .sancion-naranja .sancion-body{border:2px solid #f8e0c0;border-top:none;border-radius:0 0 var(--radio) var(--radio);}
-  .sancion-azul .sancion-header{background:var(--azul);}
-  .sancion-azul .sancion-body{border:2px solid #c0d0f8;border-top:none;border-radius:0 0 var(--radio) var(--radio);}
-  .sancion-verde .sancion-header{background:var(--verde);}
-  .sancion-verde .sancion-body{border:2px solid #c0e0d0;border-top:none;border-radius:0 0 var(--radio) var(--radio);}
-  .porcentaje-box{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0;}
-  .porc{flex:1;min-width:140px;background:var(--gris);border-radius:8px;padding:14px 16px;text-align:center;}
-  .porc .num{font-size:2rem;font-weight:800;color:var(--rojo);line-height:1;}
-  .porc .desc{font-size:0.78rem;color:var(--texto-sec);margin-top:6px;line-height:1.4;}
-  .tabla-sanciones{width:100%;border-collapse:collapse;font-size:0.87rem;margin-top:8px;}
-  .tabla-sanciones th{background:var(--gris-medio);padding:9px 14px;text-align:left;font-weight:700;color:var(--texto);}
-  .tabla-sanciones td{padding:9px 14px;border-bottom:1px solid var(--gris-medio);}
-  .tabla-sanciones tr:last-child td{border-bottom:none;}
-  .tabla-sanciones tr:hover td{background:var(--gris);}
-  .contacto-card{background:linear-gradient(135deg,var(--azul) 0%,#001f5c 100%);border-radius:var(--radio);padding:30px 36px;color:white;text-align:center;box-shadow:var(--sombra);}
-  .avatar-svg{width:90px;height:90px;margin:0 auto 16px;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.35));}
-  .slogan-texto{font-style:italic;font-size:1.05rem;opacity:0.92;margin-bottom:6px;color:var(--amarillo);font-weight:600;}
-  .contacto-card h3{font-size:1.4rem;font-weight:800;margin-bottom:6px;}
-  .contacto-card .cargo{font-size:1rem;opacity:0.85;margin-bottom:4px;}
-  .contacto-card .tp{font-size:0.9rem;opacity:0.7;margin-bottom:14px;}
-  .contacto-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
-  .contacto-btn{display:flex;align-items:center;gap:8px;padding:10px 22px;border-radius:30px;font-size:0.9rem;font-weight:700;text-decoration:none;cursor:pointer;border:none;transition:transform 0.15s,opacity 0.15s;}
-  .contacto-btn:hover{transform:translateY(-2px);opacity:0.9;}
-  .btn-wa{background:#25D366;color:white;}
-  .btn-email{background:var(--amarillo);color:var(--azul);}
-  #modal-cc{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,20,60,0.65);backdrop-filter:blur(4px);align-items:center;justify-content:center;}
-  #modal-cc.visible{display:flex;}
-  .modal-inner{background:white;border-radius:20px;max-width:440px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.4);overflow:hidden;animation:popIn 0.3s cubic-bezier(0.175,0.885,0.32,1.275);}
-  @keyframes popIn{from{transform:scale(0.8);opacity:0;}to{transform:scale(1);opacity:1;}}
-  .modal-header{background:linear-gradient(135deg,var(--azul) 0%,#001f5c 100%);padding:22px 28px 18px;color:white;text-align:center;position:relative;}
-  .modal-header .modal-ico{font-size:2.8rem;margin-bottom:6px;display:block;}
-  .modal-header h4{font-size:0.85rem;opacity:0.8;font-weight:500;text-transform:uppercase;letter-spacing:1px;}
-  .modal-cc-display{font-size:1rem;opacity:0.9;margin-top:4px;}
-  .modal-close{position:absolute;top:12px;right:16px;background:rgba(255,255,255,0.2);border:none;color:white;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;}
-  .modal-close:hover{background:rgba(255,255,255,0.35);}
-  .modal-body{padding:24px 28px;text-align:center;}
-  .modal-fecha-grande{font-size:2rem;font-weight:800;color:var(--azul);line-height:1.1;margin-bottom:6px;}
-  .modal-dias{display:inline-block;padding:8px 22px;border-radius:30px;font-size:1rem;font-weight:700;margin:12px 0 16px;}
-  .modal-dias.urgente{background:var(--rojo-claro);color:var(--rojo);}
-  .modal-dias.pronto{background:var(--naranja-claro);color:var(--naranja);}
-  .modal-dias.ok{background:var(--verde-claro);color:var(--verde);}
-  .modal-dias.vencido{background:#f0f0f0;color:#9ca3af;}
-  .modal-aviso{font-size:0.82rem;color:var(--texto-sec);line-height:1.5;border-top:1px solid var(--gris-medio);padding-top:14px;margin-top:4px;}
-  .modal-btn-ver{display:inline-flex;align-items:center;gap:6px;background:var(--azul);color:white;border:none;border-radius:30px;padding:10px 24px;font-size:0.9rem;font-weight:700;cursor:pointer;margin-top:14px;transition:opacity 0.15s,transform 0.15s;}
-  .modal-btn-ver:hover{opacity:0.88;transform:translateY(-1px);}
-  footer{text-align:center;padding:20px;font-size:0.8rem;color:#888;background:white;border-top:2px solid var(--gris-medio);}
-  @media(max-width:640px){
-    .header-content{padding:20px;}
-    .buscar-box{padding:14px 20px;}
-    .guia-cc{padding:10px 16px;}
-    .tabs-wrapper{padding:0 16px;}
-    .main{padding:0 12px 40px;}
-    .card{padding:20px;}
-    .umbrales-grid{grid-template-columns:1fr 1fr;}
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guía práctica para personas naturales: obligación de declarar renta, vencimientos, documentos, sanciones y acompañamiento tributario.">
+  <title>Declaración de Renta 2025 | Expansión</title>
+  <meta name="theme-color" content="#0757a5">
+  <link rel="icon" type="image/jpeg" href="logo-icono.jpg">
+  <link rel="apple-touch-icon" href="logo-icono.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --azul:#0757a5;
+      --azul-oscuro:#063f77;
+      --azul-claro:#eaf3fc;
+      --verde:#13733f;
+      --verde-claro:#eaf7ef;
+      --naranja:#9a4a00;
+      --naranja-claro:#fff3e5;
+      --rojo:#b42318;
+      --rojo-claro:#fff0ef;
+      --texto:#273242;
+      --texto-sec:#536174;
+      --borde:#d7e0ea;
+      --fondo:#f3f6fa;
+      --blanco:#fff;
+      --radio:16px;
+      --sombra:0 8px 28px rgba(6,63,119,.09);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--fondo);color:var(--texto);font-family:'Montserrat','Open Sans',Arial,sans-serif;line-height:1.55}
+    button,input,select{font:inherit}
+    button,a{touch-action:manipulation}
+    a{color:var(--azul)}
+    img{max-width:100%}
+    [hidden]{display:none!important}
+    .skip-link{position:fixed;left:16px;top:12px;z-index:2000;background:var(--azul-oscuro);color:#fff;padding:10px 16px;border-radius:8px;transform:translateY(-150%)}
+    .skip-link:focus{transform:translateY(0)}
+    :focus-visible{outline:3px solid #f5a623;outline-offset:3px}
+    .site-header{background:linear-gradient(135deg,var(--verde),var(--azul));color:#fff}
+    .header-inner{max-width:1180px;margin:auto;padding:24px 24px 20px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:16px;min-width:0}
+    .brand-logo{width:58px;height:58px;object-fit:cover;border:5px solid rgba(255,255,255,.92);border-radius:15px;box-shadow:0 5px 16px rgba(0,0,0,.2)}
+    .brand-title{font-size:clamp(1.1rem,2.5vw,1.6rem);line-height:1.2;margin:0;font-weight:800}
+    .brand-subtitle{margin:4px 0 0;font-size:.9rem;opacity:.9}
+    .year-badge{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.13);padding:9px 16px;border-radius:999px;font-weight:700;white-space:nowrap}
+    .main-nav{background:#fff;border-bottom:1px solid var(--borde);position:sticky;top:0;z-index:100;box-shadow:0 4px 12px rgba(6,63,119,.06)}
+    .nav-inner{max-width:1180px;min-height:64px;margin:auto;padding:8px 24px;display:flex;align-items:center;gap:12px}
+    .desktop-tabs{display:flex;align-items:center;gap:4px;width:100%}
+    .nav-tab{min-height:44px;border:0;background:transparent;color:var(--texto-sec);font-weight:700;padding:9px 13px;border-radius:10px;cursor:pointer;white-space:nowrap}
+    .nav-tab:hover{background:var(--fondo);color:var(--azul)}
+    .nav-tab[aria-selected="true"]{background:var(--azul-claro);color:var(--azul)}
+    .nav-tab.contact-tab{margin-left:auto}
+    .menu-button{display:none;min-width:44px;min-height:44px;border:2px solid var(--borde);background:#fff;border-radius:10px;color:var(--azul);font-size:1.35rem;cursor:pointer}
+    .mobile-current{display:none;font-weight:700;color:var(--azul)}
+    .drawer-backdrop{position:fixed;inset:0;background:rgba(9,25,45,.62);z-index:300;border:0;width:100%;height:100%}
+    .drawer{position:fixed;left:0;top:0;bottom:0;width:min(340px,88vw);background:#fff;z-index:301;padding:18px;box-shadow:12px 0 35px rgba(0,0,0,.25);overflow:auto}
+    .drawer-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--borde);margin-bottom:10px}
+    .drawer-header strong{color:var(--azul)}
+    .drawer-close{width:44px;height:44px;border:0;background:var(--fondo);border-radius:50%;cursor:pointer;color:var(--texto);font-size:1.25rem}
+    .drawer-tabs{display:grid;gap:5px}
+    .drawer .nav-tab{width:100%;text-align:left;padding:12px}
+    main{max-width:1180px;margin:0 auto;padding:34px 24px 64px}
+    .page{animation:fade-in .22s ease}
+    @keyframes fade-in{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .page-heading{margin-bottom:24px}
+    .eyebrow{margin:0 0 8px;color:var(--verde);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem}
+    h1,h2,h3{line-height:1.25}
+    .page-heading h2{font-size:clamp(1.55rem,4vw,2.25rem);color:var(--azul-oscuro);margin:0 0 8px}
+    .page-heading p{margin:0;color:var(--texto-sec);max-width:780px}
+    .hero{background:linear-gradient(145deg,#fff,#edf7ff);border:1px solid var(--borde);border-radius:24px;padding:clamp(28px,5vw,54px);box-shadow:var(--sombra);display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:center}
+    .hero h2{font-size:clamp(1.85rem,5vw,3.2rem);color:var(--azul-oscuro);margin:0 0 14px;letter-spacing:-.03em}
+    .hero p{font-size:1.05rem;color:var(--texto-sec);margin:0;max-width:720px}
+    details.review-tooltip-wrap{position:relative;justify-self:end;align-self:start;border:0;background:transparent;margin:0;overflow:visible}
+    summary.review-trigger{min-height:44px;display:inline-flex;align-items:center;justify-content:flex-start;gap:9px;border:1px solid #9cc9af;border-radius:999px;background:#fff;color:var(--verde);padding:9px 14px;font-weight:800;cursor:pointer;box-shadow:0 5px 16px rgba(6,63,119,.08)}
+    summary.review-trigger::after{content:none}
+    details.review-tooltip-wrap[open] summary.review-trigger{border-bottom:1px solid var(--verde);background:var(--verde-claro)}
+    .review-trigger:hover{background:var(--verde-claro);border-color:var(--verde)}
+    .review-dot{width:10px;height:10px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px var(--verde-claro)}
+    .review-tooltip{position:absolute;z-index:20;right:0;top:calc(100% + 10px);width:min(330px,82vw);background:var(--texto);color:#fff;border-radius:12px;padding:14px 16px;font-size:.84rem;line-height:1.55;box-shadow:0 12px 30px rgba(9,25,45,.25);opacity:0;visibility:hidden;transform:translateY(-5px);pointer-events:none;transition:opacity .16s,transform .16s,visibility .16s}
+    .review-tooltip::before{content:'';position:absolute;right:26px;bottom:100%;border:7px solid transparent;border-bottom-color:var(--texto)}
+    .review-tooltip-wrap:hover .review-tooltip,.review-tooltip-wrap:focus-within .review-tooltip,.review-tooltip-wrap[open] .review-tooltip{opacity:1;visibility:visible;transform:none}
+    .task-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0}
+    .task-card,.card{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);box-shadow:var(--sombra)}
+    .task-card{padding:24px;display:flex;flex-direction:column;align-items:flex-start}
+    .task-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:var(--azul-claro);font-size:1.45rem;margin-bottom:15px}
+    .task-card:nth-child(2) .task-icon{background:var(--verde-claro)}
+    .task-card:nth-child(3) .task-icon{background:var(--naranja-claro)}
+    .task-card h3{margin:0 0 8px;color:var(--azul-oscuro);font-size:1.08rem}
+    .task-card p{margin:0 0 20px;color:var(--texto-sec);font-size:.9rem;flex:1}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:2px solid var(--azul);border-radius:10px;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;cursor:pointer;text-align:center}
+    .button:hover{background:var(--azul-oscuro);border-color:var(--azul-oscuro)}
+    .button-secondary{background:#fff;color:var(--azul)}
+    .button-secondary:hover{background:var(--azul-claro);color:var(--azul-oscuro)}
+    .button-green{background:var(--verde);border-color:var(--verde)}
+    .button-green:hover{background:#0b5a30;border-color:#0b5a30}
+    .trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+    .trust-item{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:15px 18px;font-size:.87rem;color:var(--texto-sec)}
+    .trust-item strong{display:block;color:var(--texto);margin-bottom:3px}
+    .card{padding:26px;margin-bottom:22px}
+    .card h3{margin:0 0 10px;color:var(--azul-oscuro)}
+    .card-intro{color:var(--texto-sec);margin:0 0 20px}
+    .question-list{display:grid;gap:14px}
+    .question{border:1px solid var(--borde);border-radius:12px;padding:16px;margin:0}
+    .question legend{font-weight:700;color:var(--texto);padding:0 5px;max-width:100%}
+    .choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .choice{position:relative}
+    .choice input{position:absolute;opacity:0;pointer-events:none}
+    .choice span{display:inline-flex;min-height:44px;align-items:center;border:2px solid var(--borde);border-radius:9px;padding:8px 16px;font-weight:700;color:var(--texto-sec);cursor:pointer}
+    .choice input:checked+span{border-color:var(--azul);background:var(--azul-claro);color:var(--azul)}
+    .choice input:focus-visible+span{outline:3px solid #f5a623;outline-offset:2px}
+    .form-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+    .result-box{margin-top:18px;border-radius:12px;padding:18px;border-left:5px solid var(--azul);background:var(--azul-claro)}
+    .result-box.success{background:var(--verde-claro);border-color:var(--verde)}
+    .result-box.warning{background:var(--naranja-claro);border-color:var(--naranja)}
+    .result-box.error{background:var(--rojo-claro);border-color:var(--rojo)}
+    .result-box strong{display:block;margin-bottom:4px}
+    .threshold-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+    .threshold{background:var(--fondo);border-left:4px solid var(--azul);border-radius:10px;padding:16px}
+    .threshold strong{display:block;color:var(--azul-oscuro);font-size:1.08rem}
+    .threshold span{display:block;color:var(--texto-sec);font-size:.84rem;margin-top:5px}
+    details{border:1px solid var(--borde);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+    summary{min-height:48px;padding:13px 16px;cursor:pointer;font-weight:700;color:var(--azul-oscuro);display:flex;align-items:center;justify-content:space-between;gap:12px}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:'+';font-size:1.35rem;color:var(--azul)}
+    details[open] summary{border-bottom:1px solid var(--borde);background:var(--azul-claro)}
+    details[open] summary::after{content:'−'}
+    .details-body{padding:18px}
+    .source-note{margin-top:18px;padding:13px 15px;background:var(--fondo);border-radius:10px;color:var(--texto-sec);font-size:.82rem}
+    .source-note a{font-weight:700}
+    .search-form{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+    .field{display:grid;gap:6px;min-width:220px;flex:1}
+    .field label{font-weight:700;font-size:.9rem}
+    .field-help{font-size:.78rem;color:var(--texto-sec)}
+    input,select{min-height:46px;border:2px solid var(--borde);border-radius:9px;background:#fff;color:var(--texto);padding:9px 12px}
+    input:focus,select:focus{border-color:var(--azul);outline:3px solid rgba(7,87,165,.16)}
+    .deadline-result{margin-top:18px;padding:22px;border-radius:14px;background:var(--azul-claro);border:1px solid #bfd8f2}
+    .deadline-date{font-size:clamp(1.45rem,4vw,2.1rem);font-weight:800;color:var(--azul-oscuro);margin:4px 0}
+    .status-pill{display:inline-block;padding:5px 10px;border-radius:999px;font-weight:700;font-size:.82rem;background:#fff}
+    .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    table{width:100%;border-collapse:collapse;min-width:650px;font-size:.88rem}
+    th{background:var(--azul-oscuro);color:#fff;text-align:left;padding:11px 13px}
+    td{padding:10px 13px;border-bottom:1px solid var(--borde)}
+    tbody tr:hover{background:var(--azul-claro)}
+    .highlight-row{background:#fff5d7!important;font-weight:700}
+    .upload-panel{background:linear-gradient(145deg,var(--azul-claro),var(--verde-claro));border:1px solid #bdd8ce;border-radius:16px;padding:26px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;margin-bottom:22px}
+    .upload-panel h3{margin:0 0 6px;color:var(--azul-oscuro)}
+    .upload-panel p{margin:0;color:var(--texto-sec)}
+    .upload-meta{font-size:.78rem;color:var(--texto-sec);margin-top:9px!important}
+    .doc-list{margin:0;padding-left:22px;color:var(--texto-sec)}
+    .doc-list li{margin:8px 0;padding-left:3px}
+    .checklist-header{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+    progress{width:min(320px,100%);height:16px;accent-color:var(--verde)}
+    .checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .check-item{display:flex;gap:11px;align-items:flex-start;background:var(--fondo);border:1px solid var(--borde);border-radius:10px;padding:12px;cursor:pointer}
+    .check-item:has(input:checked){background:var(--verde-claro);border-color:#91cbaa}
+    .check-item input{width:20px;height:20px;min-height:auto;accent-color:var(--verde);flex:0 0 auto;margin-top:2px}
+    .check-item span{font-size:.87rem}
+    .calculator-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .sanction-overview{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .sanction-item{border:1px solid var(--borde);border-top:4px solid var(--naranja);border-radius:12px;padding:16px;background:#fff}
+    .sanction-item:nth-child(2){border-top-color:var(--rojo)}
+    .sanction-item:nth-child(3){border-top-color:var(--azul)}
+    .sanction-item strong{display:block;color:var(--texto);margin-bottom:5px}
+    .sanction-item span{font-size:.84rem;color:var(--texto-sec)}
+    .contact-card{background:linear-gradient(135deg,var(--verde),var(--azul));color:#fff;border-radius:20px;padding:32px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;box-shadow:var(--sombra)}
+    .contact-card img{width:92px;height:92px;object-fit:cover;border:5px solid rgba(255,255,255,.85);border-radius:22px}
+    .contact-card h3{font-size:1.45rem;margin:0 0 4px}
+    .contact-card p{margin:4px 0;opacity:.92}
+    .contact-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+    .contact-actions .button{background:#fff;color:var(--azul-oscuro);border-color:#fff}
+    .contact-actions .button:hover{background:var(--azul-claro)}
+    .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .process-step{border:1px solid var(--borde);background:#fff;border-radius:12px;padding:17px;text-align:left;min-height:150px}
+    button.process-step{cursor:pointer}
+    button.process-step:hover{border-color:var(--azul);background:var(--azul-claro)}
+    .step-number{width:34px;height:34px;display:grid;place-items:center;background:var(--azul);color:#fff;border-radius:50%;font-weight:800;margin-bottom:10px}
+    .process-step strong{display:block;margin-bottom:5px;color:var(--azul-oscuro)}
+    .process-step span{font-size:.82rem;color:var(--texto-sec)}
+    footer{background:#fff;border-top:1px solid var(--borde);padding:24px;text-align:center;color:var(--texto-sec);font-size:.8rem}
+    footer strong{color:var(--texto)}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:900px){
+      .task-grid,.trust-row,.sanction-overview{grid-template-columns:1fr}
+      .hero{grid-template-columns:1fr}
+      details.review-tooltip-wrap{justify-self:start}
+      .review-tooltip{left:0;right:auto}
+      .review-tooltip::before{left:26px;right:auto}
+      .process-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:760px){
+      .header-inner{padding:18px 16px}
+      .year-badge{display:none}
+      .brand-logo{width:48px;height:48px}
+      .desktop-tabs{display:none}
+      .menu-button,.mobile-current{display:inline-flex;align-items:center}
+      .nav-inner{padding:8px 16px}
+      main{padding:26px 14px 48px}
+      .hero,.card{padding:20px}
+      .task-grid{grid-template-columns:1fr}
+      .upload-panel{grid-template-columns:1fr}
+      .checklist,.calculator-grid{grid-template-columns:1fr}
+      .contact-card{grid-template-columns:1fr;text-align:center}
+      .contact-card img{margin:auto}
+      .contact-actions{justify-content:center}
+    }
+    @media(max-width:480px){
+      .brand-subtitle{font-size:.76rem}
+      .process-grid{grid-template-columns:1fr}
+      .choices{display:grid;grid-template-columns:repeat(3,1fr)}
+      .choice span{justify-content:center;padding:8px}
+      .button{width:100%}
+      .form-actions{display:grid}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    }
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
-<div id="modal-cc">
-  <div class="modal-inner">
-    <div class="modal-header">
-      <button class="modal-close" onclick="cerrarModal()">✕</button>
-      <span class="modal-ico">📅</span>
-      <h4>Tu fecha de vencimiento – Renta 2025</h4>
-      <div class="modal-cc-display" id="modal-cc-num"></div>
-    </div>
-    <div class="modal-body">
-      <div style="font-size:0.85rem;color:var(--texto-sec);margin-bottom:4px;">Fecha límite para presentar:</div>
-      <div class="modal-fecha-grande" id="modal-fecha-txt"></div>
-      <div id="modal-dias-badge" class="modal-dias ok"></div>
-      <div class="modal-aviso" id="modal-aviso-txt"></div>
-      <button class="modal-btn-ver" onclick="irAVencimientos()">📋 Ver tabla completa de vencimientos</button>
-    </div>
-  </div>
-</div>
-
-<div class="header">
-  <div class="header-bandera"><span class="am"></span><span class="az"></span><span class="ro"></span></div>
-  <div class="header-content">
-    <div class="header-logo">
-      <div class="escudo">🇨🇴</div>
-      <div class="header-title">
-        <h1>Declaración de Renta – Personas Naturales</h1>
-        <p>Año Gravable 2025 · Información preparada por tu Contador Público</p>
-      </div>
-    </div>
-    <div class="header-badge"><div class="ano">2025</div><div class="sub">Año Gravable</div></div>
-  </div>
-</div>
-
-<div class="buscar-box">
-  <label>🔍 Busca tu fecha de vencimiento:</label>
-  <input type="number" id="input-cc" placeholder="Últimos 2 dígitos CC" min="0" max="99" oninput="buscarFecha(this.value)">
-  <div id="resultado-busqueda"></div>
-</div>
-
-<div class="guia-cc">
-  <span class="guia-flecha-ico">☝️</span>
-  <span class="guia-flecha-txt">Ingresa los <strong>2 últimos números</strong> de tu cédula y consulta al instante tu fecha de vencimiento</span>
-  <span class="guia-ej">Ej: si tu cédula termina en …<strong>67</strong>, digita <strong>67</strong></span>
-</div>
-
-<div class="tabs-wrapper">
-  <div class="tabs">
-    <button class="tab-btn active" onclick="showTab('obligados',this)"><span class="tab-icon">📋</span>¿Quién declara?</button>
-    <button class="tab-btn" onclick="showTab('vencimientos',this)"><span class="tab-icon">📅</span>Vencimientos</button>
-    <button class="tab-btn" onclick="showTab('documentos',this)"><span class="tab-icon">📁</span>Documentos</button>
-    <button class="tab-btn" onclick="showTab('sanciones',this)"><span class="tab-icon">⚠️</span>Sanciones</button>
-    <button class="tab-btn" onclick="showTab('contacto',this)"><span class="tab-icon">👤</span>Contacto</button>
-  </div>
-</div>
-
-<div class="main">
-
-  <div id="tab-obligados" class="tab-panel active">
-    <div class="card">
-      <div class="card-title">📌 Umbrales que te obligan a declarar renta 2025</div>
-      <p style="font-size:0.9rem;color:var(--texto-sec);margin-bottom:18px;">Si en el año 2025 <strong>superaste alguno</strong> de los siguientes límites, estás obligado a declarar. UVT 2025 = <strong>$49.799</strong>.</p>
-      <div class="umbrales-grid">
-        <div class="umbral-item"><div class="uvt">4.500 UVT</div><div class="valor">$224.095.500</div><div class="desc">Patrimonio bruto al 31 dic 2025</div></div>
-        <div class="umbral-item"><div class="uvt">1.400 UVT</div><div class="valor">$69.718.600</div><div class="desc">Ingresos brutos totales 2025</div></div>
-        <div class="umbral-item"><div class="uvt">1.400 UVT</div><div class="valor">$69.718.600</div><div class="desc">Consumos con tarjeta de crédito 2025</div></div>
-        <div class="umbral-item"><div class="uvt">1.400 UVT</div><div class="valor">$69.718.600</div><div class="desc">Compras y consumos totales 2025</div></div>
-        <div class="umbral-item"><div class="uvt">1.400 UVT</div><div class="valor">$69.718.600</div><div class="desc">Consignaciones bancarias, depósitos e inversiones</div></div>
-      </div>
-      <div class="alert-box">⚡ <span>Basta con superar <strong>UNO SOLO</strong> de estos límites para estar obligado a declarar.</span></div>
-    </div>
-    <div class="card">
-      <div class="card-title">✅ ¿Quiénes NO están obligados a declarar?</div>
-      <div class="no-obligado-grid">
-        <div class="no-obligado-item"><span class="ico">🏢</span><span>Asalariados cuyos ingresos provengan en más del 80% de relación laboral y no superen los umbrales.</span></div>
-        <div class="no-obligado-item"><span class="ico">💳</span><span>Personas sin consumos, compras, consignaciones o patrimonio superiores a los límites.</span></div>
-        <div class="no-obligado-item"><span class="ico">🏦</span><span>Contribuyentes del Régimen Simple de Tributación durante 2025.</span></div>
-        <div class="no-obligado-item"><span class="ico">📜</span><span>No residentes en Colombia sin ingresos de fuente nacional o con impuesto totalmente retenido.</span></div>
-      </div>
-      <div class="alert-box" style="background:#fdecea;color:var(--rojo);margin-top:16px;">⚠️ <span>Aun sin obligación, puedes declarar voluntariamente para solicitar devolución de retenciones en exceso.</span></div>
-    </div>
-    <div class="card">
-      <div class="card-title">📊 Referencia UVT 2025</div>
-      <div style="display:flex;gap:20px;flex-wrap:wrap;">
-        <div style="flex:1;min-width:200px;background:var(--azul-claro);border-radius:10px;padding:20px;text-align:center;">
-          <div style="font-size:2rem;font-weight:800;color:var(--azul);">$49.799</div>
-          <div style="font-size:0.85rem;color:var(--texto-sec);margin-top:6px;">Valor UVT año 2025<br><small>(Resolución DIAN)</small></div>
-        </div>
-        <div style="flex:2;min-width:240px;">
-          <table style="width:100%;font-size:0.88rem;border-collapse:collapse;">
-            <tr style="background:var(--gris-medio);"><th style="padding:9px 14px;text-align:left;">Concepto</th><th style="padding:9px 14px;text-align:right;">UVT</th><th style="padding:9px 14px;text-align:right;">Pesos 2025</th></tr>
-            <tr><td style="padding:8px 14px;border-bottom:1px solid var(--gris-medio);">Patrimonio bruto</td><td style="padding:8px 14px;text-align:right;border-bottom:1px solid var(--gris-medio);">4.500</td><td style="padding:8px 14px;text-align:right;border-bottom:1px solid var(--gris-medio);font-weight:700;color:var(--azul);">$224.095.500</td></tr>
-            <tr><td style="padding:8px 14px;border-bottom:1px solid var(--gris-medio);">Ingresos brutos</td><td style="padding:8px 14px;text-align:right;border-bottom:1px solid var(--gris-medio);">1.400</td><td style="padding:8px 14px;text-align:right;border-bottom:1px solid var(--gris-medio);font-weight:700;color:var(--azul);">$69.718.600</td></tr>
-            <tr><td style="padding:8px 14px;border-bottom:1px solid var(--gris-medio);">Tarjetas de crédito</td><td style="padding:8px 14px;text-align:right;border-bottom:1px solid var(--gris-medio);">1.400</td><td style="padding:8px 14px;text-align:right;border-bottom:1px solid var(--gris-medio);font-weight:700;color:var(--azul);">$69.718.600</td></tr>
-            <tr><td style="padding:8px 14px;border-bottom:1px solid var(--gris-medio);">Compras y consumos</td><td style="padding:8px 14px;text-align:right;border-bottom:1px solid var(--gris-medio);">1.400</td><td style="padding:8px 14px;text-align:right;border-bottom:1px solid var(--gris-medio);font-weight:700;color:var(--azul);">$69.718.600</td></tr>
-            <tr><td style="padding:8px 14px;">Consignaciones</td><td style="padding:8px 14px;text-align:right;">1.400</td><td style="padding:8px 14px;text-align:right;font-weight:700;color:var(--azul);">$69.718.600</td></tr>
-          </table>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="logo-icono.jpg" alt="Expansión">
+        <div>
+          <p class="brand-title">Declaración de Renta</p>
+          <p class="brand-subtitle">Personas naturales · Año gravable 2025</p>
         </div>
       </div>
+      <div class="year-badge">Vencimientos 2026</div>
     </div>
-  </div>
+  </header>
 
-  <div id="tab-vencimientos" class="tab-panel">
-    <div class="card">
-      <div class="card-title">📅 Calendario de vencimientos – Renta 2025</div>
-      <p style="font-size:0.9rem;color:var(--texto-sec);margin-bottom:16px;">Las fechas dependen de los <strong>dos últimos dígitos de tu cédula</strong>. Usa el buscador arriba.</p>
-      <div class="progreso-fecha">
-        <div class="progreso-label"><span>📆 Inicio: 12 agosto 2026</span><span>Cierre: 26 octubre 2026</span></div>
-        <div class="progreso-bar-outer"><div class="progreso-bar-inner" id="barra-progreso" style="width:0%"></div></div>
-      </div>
-      <div class="chips" style="margin-bottom:16px;">
-        <span class="chip" style="background:#dbeafe;color:#1e40af;">🔵 Agosto 2026</span>
-        <span class="chip" style="background:#dcfce7;color:#15803d;">🟢 Septiembre 2026</span>
-        <span class="chip" style="background:#fef9c3;color:#854d0e;">🟡 Octubre 2026</span>
-      </div>
-      <div class="table-responsive">
-        <table class="venc-table">
-          <thead><tr><th>Últimos 2 dígitos CC</th><th>Fecha límite</th><th>Mes</th><th>Días para vencer</th></tr></thead>
-          <tbody id="tbody-venc"></tbody>
-        </table>
+  <nav class="main-nav" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menú">☰</button>
+      <span class="mobile-current" id="mobile-current">Inicio</span>
+      <div class="desktop-tabs" role="tablist" aria-label="Secciones de la guía">
+        <button class="nav-tab" type="button" role="tab" data-route="inicio" aria-controls="page-inicio">Inicio</button>
+        <button class="nav-tab" type="button" role="tab" data-route="obligados" aria-controls="page-obligados">¿Debo declarar?</button>
+        <button class="nav-tab" type="button" role="tab" data-route="vencimientos" aria-controls="page-vencimientos">Vencimientos</button>
+        <button class="nav-tab" type="button" role="tab" data-route="documentos" aria-controls="page-documentos">Documentos</button>
+        <button class="nav-tab" type="button" role="tab" data-route="sanciones" aria-controls="page-sanciones">Sanciones</button>
+        <button class="nav-tab contact-tab" type="button" role="tab" data-route="contacto" aria-controls="page-contacto">Contacto</button>
       </div>
     </div>
-    <div class="card">
-      <div class="card-title">💡 Recomendaciones</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
-        <div style="background:var(--verde-claro);border-radius:10px;padding:16px;border-left:4px solid var(--verde);"><div style="font-weight:700;color:var(--verde);margin-bottom:6px;">✅ Presentar con tiempo</div><div style="font-size:0.85rem;color:var(--texto-sec);">Los sistemas de la DIAN se congestionan al final del período.</div></div>
-        <div style="background:var(--naranja-claro);border-radius:10px;padding:16px;border-left:4px solid var(--naranja);"><div style="font-weight:700;color:var(--naranja);margin-bottom:6px;">⏰ Evita intereses de mora</div><div style="font-size:0.85rem;color:var(--texto-sec);">El saldo genera intereses desde el día siguiente al vencimiento.</div></div>
-        <div style="background:var(--azul-claro);border-radius:10px;padding:16px;border-left:4px solid var(--azul);"><div style="font-weight:700;color:var(--azul);margin-bottom:6px;">📂 Reúne documentos hoy</div><div style="font-size:0.85rem;color:var(--texto-sec);">Solicita certificados a empleadores, bancos y fondos con anticipación.</div></div>
-        <div style="background:var(--rojo-claro);border-radius:10px;padding:16px;border-left:4px solid var(--rojo);"><div style="font-weight:700;color:var(--rojo);margin-bottom:6px;">🚫 No presentar tiene costo</div><div style="font-size:0.85rem;color:var(--texto-sec);">Sanción hasta el 20% de los ingresos. Ver pestaña Sanciones.</div></div>
-      </div>
-    </div>
-  </div>
+  </nav>
 
-  <div id="tab-documentos" class="tab-panel">
-    <div class="card" style="padding-bottom:8px;">
-      <div class="card-title">📁 Documentos para elaborar tu declaración de renta 2025</div>
-      <p style="font-size:0.9rem;color:var(--texto-sec);margin-bottom:24px;">Reúne todo <strong>antes de contactar a tu contador</strong>. Valores al período enero 1 – diciembre 31 de 2025.</p>
-      <div class="docs-section">
-        <div class="docs-section-title">💰 1. Documentos para soportar INGRESOS</div>
-        <ul class="docs-list">
-          <li><span class="doc-num">1</span>Certificado de ingresos y retenciones por pagos laborales (Formulario 220 del empleador).</li>
-          <li><span class="doc-num">2</span>Cálculo del promedio de salario de los últimos 6 meses anteriores al pago de cesantías e intereses.</li>
-          <li><span class="doc-num">3</span>Certificado de indemnizaciones por accidentes de trabajo, enfermedad, maternidad, seguro por muerte y compensaciones Fuerzas Militares / Policía.</li>
-          <li><span class="doc-num">4</span>Certificados de indemnizaciones sustitutivas de la pensión o devoluciones de saldos de ahorro pensional.</li>
-          <li><span class="doc-num">5</span>Certificados de ingresos por honorarios, comisiones y servicios (independientes).</li>
-          <li><span class="doc-num">6</span>Certificados de rendimientos financieros pagados durante el año, expedidos por entidades financieras.</li>
-          <li><span class="doc-num">7</span>Certificados de pagos de indemnizaciones por seguros de vida.</li>
-          <li><span class="doc-num">8</span>Certificados de pagos por concepto de alimentación efectuados por el empleador.</li>
-          <li><span class="doc-num">9</span>Certificados por dividendos y participaciones recibidos en el año.</li>
-          <li><span class="doc-num">10</span>Certificaciones bancarias al 31 de diciembre de 2025 (todas las cuentas).</li>
-          <li><span class="doc-num">11</span>Certificados de retención de entidades financieras – Rendimientos y GMF (4×1000).</li>
-        </ul>
-      </div>
-      <div class="docs-section">
-        <div class="docs-section-title">🧾 2. Documentos para soportar COSTOS Y GASTOS</div>
-        <ul class="docs-list">
-          <li><span class="doc-num">1</span>Costos, gastos y deducciones respaldados con <strong>factura electrónica</strong> o documento equivalente.</li>
-          <li><span class="doc-num">2</span>Deducciones especiales: certificados de intereses hipotecarios, medicina prepagada o seguros de salud pagados en 2025.</li>
-        </ul>
-      </div>
-      <div class="docs-section">
-        <div class="docs-section-title">🏠 3. Documentos para soportar PATRIMONIO al 31 dic 2025</div>
-        <ul class="docs-list">
-          <li><span class="doc-num">1</span>Certificados o extractos de cuentas de ahorro y corriente al <strong>31 de diciembre de 2025</strong>.</li>
-          <li><span class="doc-num">2</span>Certificados de inversiones: CDT, bonos, derechos fiduciarios, inversiones obligatorias.</li>
-          <li><span class="doc-num">3</span>Declaración o estado de cuenta de <strong>impuesto predial</strong> – año 2025.</li>
-          <li><span class="doc-num">4</span>Escrituras de adquisición de inmuebles y/o certificados de la Oficina de Instrumentos Públicos.</li>
-          <li><span class="doc-num">5</span>Factura o documento del <strong>valor de adquisición de vehículos</strong>.</li>
-          <li><span class="doc-num">6</span>Relación de muebles, enseres, maquinaria y equipo por valor de adquisición más mejoras.</li>
-          <li><span class="doc-num">7</span>Letras, pagarés, hipotecas y documentos que respalden cuentas por cobrar y deudas.</li>
-        </ul>
-      </div>
-      <div class="docs-section">
-        <div class="docs-section-title">🌿 4. Soporte de RENTAS EXENTAS e ingresos no constitutivos de renta</div>
-        <ul class="docs-list">
-          <li><span class="doc-num">1</span>Certificado de aportes a seguridad social o planillas PILA (independientes).</li>
-          <li><span class="doc-num">2</span>Certificación de la administradora de fondos de cesantías sobre el monto consignado.</li>
-          <li><span class="doc-num">3</span>Certificado de <strong>aportes voluntarios a pensión</strong> (AFP voluntario).</li>
-          <li><span class="doc-num">4</span>Certificación de <strong>cuentas AFC</strong> con el monto aportado en 2025.</li>
-          <li><span class="doc-num">5</span>Certificados de pagos de <strong>medicina prepagada</strong>.</li>
-          <li><span class="doc-num">6</span>Documentos de <strong>dependientes económicos</strong>: cédula o registro civil de hijos menores, mayores con dependencia, cónyuge sin ingresos.</li>
-        </ul>
-      </div>
+  <button class="drawer-backdrop" id="drawer-backdrop" type="button" aria-label="Cerrar menú" hidden></button>
+  <aside class="drawer" id="mobile-drawer" aria-label="Menú de secciones" aria-hidden="true" hidden>
+    <div class="drawer-header"><strong>Explora la guía</strong><button class="drawer-close" type="button" aria-label="Cerrar menú">×</button></div>
+    <div class="drawer-tabs" role="tablist" aria-label="Secciones de la guía">
+      <button class="nav-tab" type="button" role="tab" data-route="inicio" aria-controls="page-inicio">🏠 Inicio</button>
+      <button class="nav-tab" type="button" role="tab" data-route="obligados" aria-controls="page-obligados">📋 ¿Debo declarar?</button>
+      <button class="nav-tab" type="button" role="tab" data-route="vencimientos" aria-controls="page-vencimientos">📅 Vencimientos</button>
+      <button class="nav-tab" type="button" role="tab" data-route="documentos" aria-controls="page-documentos">📁 Documentos</button>
+      <button class="nav-tab" type="button" role="tab" data-route="sanciones" aria-controls="page-sanciones">⚠️ Sanciones</button>
+      <button class="nav-tab" type="button" role="tab" data-route="contacto" aria-controls="page-contacto">👤 Contacto</button>
     </div>
-    <div class="card">
-      <div class="card-title">⚡ Checklist rápido</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;font-size:0.87rem;">
-        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--gris);border-radius:8px;">☐ Certificado ingresos (Formato 220)</div>
-        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--gris);border-radius:8px;">☐ Extractos bancarios dic 2025</div>
-        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--gris);border-radius:8px;">☐ Certificados inversiones (CDT, etc.)</div>
-        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--gris);border-radius:8px;">☐ Recibo predial 2025</div>
-        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--gris);border-radius:8px;">☐ Escrituras / Certificados inmuebles</div>
-        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--gris);border-radius:8px;">☐ Tarjeta de propiedad vehículo</div>
-        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--gris);border-radius:8px;">☐ Planillas seguridad social (independientes)</div>
-        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--gris);border-radius:8px;">☐ Certificado AFC / pensión voluntaria</div>
-        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--gris);border-radius:8px;">☐ Certificado medicina prepagada</div>
-        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--gris);border-radius:8px;">☐ Documentos dependientes económicos</div>
-        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--gris);border-radius:8px;">☐ Facturas de costos y gastos deducibles</div>
-        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--gris);border-radius:8px;">☐ Cédula de ciudadanía vigente</div>
-      </div>
-    </div>
-  </div>
+  </aside>
 
-  <div id="tab-sanciones" class="tab-panel">
-    <div class="sancion-card sancion-rojo">
-      <div class="sancion-header">⛔ Sanción por No Declarar – Art. 643 E.T.</div>
-      <div class="sancion-body">
-        <p>Si estás obligado y <strong>no presentas</strong>, la DIAN aplica la sanción mayor entre:</p>
-        <div class="porcentaje-box">
-          <div class="porc"><div class="num">20%</div><div class="desc">De los ingresos brutos del año gravable 2025</div></div>
-          <div class="porc"><div class="num">20%</div><div class="desc">Del patrimonio bruto (si no hay ingresos)</div></div>
+  <main id="contenido">
+    <section class="page" id="page-inicio" role="tabpanel" aria-labelledby="heading-inicio">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Guía clara y paso a paso</p>
+          <h2 id="heading-inicio" tabindex="-1">Resuelve primero lo más importante de tu declaración</h2>
+          <p>Confirma si debes declarar, consulta tu fecha límite y envía tus documentos de manera segura. La información detallada queda disponible cuando la necesites.</p>
         </div>
-        <p><strong>Reducción:</strong> baja al <strong>10%</strong> si presentas voluntariamente antes del emplazamiento de la DIAN.</p>
-        <p style="color:var(--rojo);"><strong>⚠️ Base legal:</strong> Art. 643 E.T. – Ley 2277 de 2022.</p>
+        <details class="review-tooltip-wrap">
+          <summary class="review-trigger"><span class="review-dot" aria-hidden="true"></span>Información revisada <span aria-hidden="true">ⓘ</span></summary>
+          <div class="review-tooltip" role="tooltip">Contenido tributario contrastado con fuentes oficiales de la DIAN el 22 de julio de 2026.</div>
+        </details>
       </div>
-    </div>
-    <div class="sancion-card sancion-naranja">
-      <div class="sancion-header">🕐 Sanción por Extemporaneidad – Art. 641 E.T.</div>
-      <div class="sancion-body">
-        <p>Si presentas <strong>después de la fecha límite</strong>:</p>
-        <table class="tabla-sanciones">
-          <tr><th>Situación</th><th>Sanción</th><th>Mínimo</th></tr>
-          <tr><td>Antes del emplazamiento DIAN</td><td><strong>5%</strong> del impuesto por mes o fracción</td><td>10 UVT ($497.990)</td></tr>
-          <tr><td>Después del emplazamiento DIAN</td><td><strong>10%</strong> del impuesto por mes o fracción</td><td>10 UVT ($497.990)</td></tr>
-          <tr><td>Sin impuesto a cargo</td><td><strong>1%</strong> del patrimonio líquido por mes</td><td>10 UVT ($497.990)</td></tr>
-        </table>
-        <p style="margin-top:12px;"><strong>Tope:</strong> no supera el 100% del impuesto (50% del patrimonio si no hay impuesto).</p>
+
+      <div class="task-grid" aria-label="Tareas principales">
+        <article class="task-card">
+          <div class="task-icon" aria-hidden="true">✓</div>
+          <h3>1. Saber si debo declarar</h3>
+          <p>Responde seis preguntas sencillas y recibe una orientación inicial.</p>
+          <button class="button" type="button" data-go="obligados">Comenzar diagnóstico</button>
+        </article>
+        <article class="task-card">
+          <div class="task-icon" aria-hidden="true">📅</div>
+          <h3>2. Consultar mi vencimiento</h3>
+          <p>Usa los dos últimos dígitos de tu NIT, sin dígito de verificación.</p>
+          <button class="button" type="button" data-go="vencimientos" data-focus="nit-digits">Consultar fecha</button>
+        </article>
+        <article class="task-card">
+          <div class="task-icon" aria-hidden="true">📂</div>
+          <h3>3. Enviar mis documentos</h3>
+          <p>Revisa la lista y abre el portal privado de carga en una pestaña nueva.</p>
+          <button class="button" type="button" data-go="documentos">Preparar documentos</button>
+        </article>
       </div>
-    </div>
-    <div class="sancion-card sancion-azul">
-      <div class="sancion-header">💰 Intereses de Mora – Art. 634 E.T.</div>
-      <div class="sancion-body">
-        <p>El saldo no pagado genera intereses a la <strong>tasa de usura vigente</strong> certificada por la Superintendencia Financiera.</p>
-        <table class="tabla-sanciones">
-          <tr><th>Concepto</th><th>Descripción</th></tr>
-          <tr><td><strong>Tasa de mora</strong></td><td>Tasa de usura vigente al momento del pago (generalmente 28%–35% EA).</td></tr>
-          <tr><td><strong>Cálculo</strong></td><td>Día a día desde el vencimiento hasta el pago efectivo.</td></tr>
-          <tr><td><strong>Acumulación</strong></td><td>Se suma a la sanción por extemporaneidad.</td></tr>
-        </table>
-        <p style="margin-top:12px;color:var(--rojo);"><strong>⚠️ Ejemplo:</strong> Un impuesto de $5.000.000 con 3 meses de retraso puede generar más de $900.000 adicionales.</p>
+
+      <div class="trust-row">
+        <div class="trust-item"><strong>Privacidad desde el inicio</strong>La cédula completa solo se solicita dentro del portal privado.</div>
+        <div class="trust-item"><strong>Fuentes visibles</strong>Cada tema sensible incluye referencia oficial y fecha de revisión.</div>
+        <div class="trust-item"><strong>Acompañamiento humano</strong>Puedes solicitar ayuda por WhatsApp o correo en cualquier momento.</div>
       </div>
-    </div>
-    <div class="sancion-card sancion-verde">
-      <div class="sancion-header">✅ Corrección de la declaración – Art. 588 E.T.</div>
-      <div class="sancion-body">
-        <table class="tabla-sanciones">
-          <tr><th>Tipo de corrección</th><th>Sanción</th></tr>
-          <tr><td>Aumenta impuesto — antes de emplazamiento</td><td><strong>10%</strong> del mayor valor a pagar</td></tr>
-          <tr><td>Aumenta impuesto — después de emplazamiento</td><td><strong>20%</strong> del mayor valor a pagar</td></tr>
-          <tr><td>Disminuye impuesto o aumenta saldo a favor</td><td>Sin sanción, dentro del año siguiente al vencimiento.</td></tr>
-        </table>
-        <p style="margin-top:12px;color:var(--verde);"><strong>💡 Consejo:</strong> Revisa con tu contador antes de presentar para evitar correcciones costosas.</p>
+    </section>
+
+    <section class="page" id="page-obligados" role="tabpanel" aria-labelledby="heading-obligados" hidden>
+      <div class="page-heading">
+        <p class="eyebrow">Paso 1</p>
+        <h2 id="heading-obligados" tabindex="-1">¿Debes declarar renta por 2025?</h2>
+        <p>Esta orientación está pensada para personas naturales residentes en Colombia. Responde según tus cifras del 1 de enero al 31 de diciembre de 2025.</p>
       </div>
-    </div>
-    <div class="card">
-      <div class="card-title">📊 Resumen comparativo de sanciones</div>
-      <table class="tabla-sanciones">
-        <tr><th>Sanción</th><th>%</th><th>Base</th><th>Norma</th></tr>
-        <tr><td>No declarar</td><td style="color:var(--rojo);font-weight:700;">20%</td><td>Ingresos o patrimonio</td><td>Art. 643 E.T.</td></tr>
-        <tr><td>No declarar (voluntaria antes de emplazamiento)</td><td style="color:var(--naranja);font-weight:700;">10%</td><td>Ingresos o patrimonio</td><td>Art. 643 E.T.</td></tr>
-        <tr><td>Extemporaneidad (antes de emplazamiento)</td><td style="color:var(--naranja);font-weight:700;">5%/mes</td><td>Impuesto a cargo</td><td>Art. 641 E.T.</td></tr>
-        <tr><td>Extemporaneidad (después de emplazamiento)</td><td style="color:var(--rojo);font-weight:700;">10%/mes</td><td>Impuesto a cargo</td><td>Art. 641 E.T.</td></tr>
-        <tr><td>Corrección (antes de emplazamiento)</td><td style="color:var(--naranja);font-weight:700;">10%</td><td>Mayor impuesto</td><td>Art. 588 E.T.</td></tr>
-        <tr><td>Corrección (después de emplazamiento)</td><td style="color:var(--rojo);font-weight:700;">20%</td><td>Mayor impuesto</td><td>Art. 588 E.T.</td></tr>
-        <tr><td>Intereses de mora</td><td style="color:var(--azul);font-weight:700;">Tasa usura</td><td>Saldo a pagar diario</td><td>Art. 634 E.T.</td></tr>
-      </table>
-    </div>
-  </div>
 
-  <div id="tab-contacto" class="tab-panel">
-    <div class="contacto-card">
-      <svg class="avatar-svg" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="45" cy="45" r="44" fill="#FCD116" stroke="#e0a800" stroke-width="1.5"/>
-        <circle cx="45" cy="28" r="12" fill="#003893"/>
-        <path d="M20 72 Q20 50 45 50 Q70 50 70 72" fill="#003893"/>
-        <path d="M41 50 L45 60 L49 50" fill="#CE1126"/>
-        <rect x="57" y="52" width="14" height="18" rx="2" fill="white" opacity="0.9"/>
-        <line x1="60" y1="57" x2="68" y2="57" stroke="#003893" stroke-width="1.5"/>
-        <line x1="60" y1="61" x2="68" y2="61" stroke="#003893" stroke-width="1.5"/>
-        <line x1="60" y1="65" x2="65" y2="65" stroke="#003893" stroke-width="1.5"/>
-        <line x1="19" y1="55" x2="31" y2="55" stroke="#003893" stroke-width="1.8"/>
-        <line x1="25" y1="52" x2="25" y2="68" stroke="#003893" stroke-width="1.8"/>
-        <ellipse cx="19" cy="58" rx="4" ry="2.5" fill="white" opacity="0.85"/>
-        <ellipse cx="31" cy="58" rx="4" ry="2.5" fill="white" opacity="0.85"/>
-        <text x="45" y="82" font-size="7" fill="#003893" font-weight="bold" text-anchor="middle">★ TP-61684-T ★</text>
-      </svg>
-      <h3>Jorge Luis Estrada Barraza</h3>
-      <div class="cargo">Contador Público Certificado</div>
-      <div class="tp">Tarjeta Profesional N.° TP-61684-T</div>
-      <div class="slogan-texto">"Tu tranquilidad fiscal, nuestra mayor responsabilidad"</div>
-      <p style="opacity:0.82;font-size:0.88rem;max-width:480px;margin:0 auto 22px;line-height:1.6;">Con experiencia en normas tributarias colombianas, te asesoro con precisión, puntualidad y total cumplimiento normativo. Tu patrimonio está en buenas manos.</p>
-      <div class="contacto-btns">
-        <a href="https://wa.me/573116857644?text=Hola%2C%20necesito%20información%20sobre%20mi%20declaración%20de%20renta%202025" target="_blank" class="contacto-btn btn-wa">📱 WhatsApp 311 685 7644</a>
-        <a href="mailto:york0705@hotmail.com" class="contacto-btn btn-email">✉️ york0705@hotmail.com</a>
+      <form class="card" id="obligation-form" novalidate>
+        <h3>Diagnóstico rápido</h3>
+        <p class="card-intro">Selecciona una respuesta en cada pregunta. Si no conoces una cifra, elige “No sé”.</p>
+        <div class="question-list">
+          <fieldset class="question">
+            <legend>¿Fuiste responsable del IVA al 31 de diciembre de 2025?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="iva" value="si"><span>Sí</span></label>
+              <label class="choice"><input type="radio" name="iva" value="no"><span>No</span></label>
+              <label class="choice"><input type="radio" name="iva" value="nose"><span>No sé</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="question">
+            <legend>¿Tu patrimonio bruto al 31 de diciembre fue superior a $224.096.000?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="patrimonio" value="si"><span>Sí</span></label>
+              <label class="choice"><input type="radio" name="patrimonio" value="no"><span>No</span></label>
+              <label class="choice"><input type="radio" name="patrimonio" value="nose"><span>No sé</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="question">
+            <legend>¿Tus ingresos brutos fueron iguales o superiores a $69.719.000?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="ingresos" value="si"><span>Sí</span></label>
+              <label class="choice"><input type="radio" name="ingresos" value="no"><span>No</span></label>
+              <label class="choice"><input type="radio" name="ingresos" value="nose"><span>No sé</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="question">
+            <legend>¿Tus consumos con tarjeta de crédito fueron superiores a $69.719.000?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="tarjetas" value="si"><span>Sí</span></label>
+              <label class="choice"><input type="radio" name="tarjetas" value="no"><span>No</span></label>
+              <label class="choice"><input type="radio" name="tarjetas" value="nose"><span>No sé</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="question">
+            <legend>¿Tus compras y consumos totales fueron superiores a $69.719.000?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="compras" value="si"><span>Sí</span></label>
+              <label class="choice"><input type="radio" name="compras" value="no"><span>No</span></label>
+              <label class="choice"><input type="radio" name="compras" value="nose"><span>No sé</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="question">
+            <legend>¿Tus consignaciones, depósitos o inversiones superaron $69.719.000?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="consignaciones" value="si"><span>Sí</span></label>
+              <label class="choice"><input type="radio" name="consignaciones" value="no"><span>No</span></label>
+              <label class="choice"><input type="radio" name="consignaciones" value="nose"><span>No sé</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="form-actions">
+          <button class="button" type="submit">Ver orientación</button>
+          <button class="button button-secondary" type="reset">Limpiar respuestas</button>
+        </div>
+        <div id="obligation-result" role="status" aria-live="polite" tabindex="-1" hidden></div>
+      </form>
+
+      <details>
+        <summary>Ver topes y condiciones de referencia</summary>
+        <div class="details-body">
+          <div class="threshold-grid">
+            <div class="threshold"><strong>4.500 UVT · $224.096.000</strong><span>Patrimonio bruto superior a este valor.</span></div>
+            <div class="threshold"><strong>1.400 UVT · $69.719.000</strong><span>Ingresos brutos iguales o superiores a este valor.</span></div>
+            <div class="threshold"><strong>1.400 UVT · $69.719.000</strong><span>Tarjetas, compras, consumos o consignaciones superiores a este valor.</span></div>
+          </div>
+          <p>También debes revisar tu condición frente al IVA, residencia fiscal, retenciones y regímenes especiales. El diagnóstico no reemplaza una revisión tributaria individual.</p>
+        </div>
+      </details>
+      <div class="source-note">Fuente: <a href="https://micrositios.dian.gov.co/renta-personas-naturales-ag-2025/todo-lo-que-usted-debe-saber-sobre-renta/" target="_blank" rel="noopener noreferrer">DIAN · Renta personas naturales 2025</a>. Verificado el 22 de julio de 2026.</div>
+    </section>
+
+    <section class="page" id="page-vencimientos" role="tabpanel" aria-labelledby="heading-vencimientos" hidden>
+      <div class="page-heading">
+        <p class="eyebrow">Paso 2</p>
+        <h2 id="heading-vencimientos" tabindex="-1">Consulta tu fecha de vencimiento</h2>
+        <p>La DIAN asigna la fecha con los dos últimos dígitos del NIT, sin incluir el dígito de verificación.</p>
       </div>
-    </div>
-    <div class="card" style="margin-top:22px;">
-      <div class="card-title">📋 ¿Cómo es el proceso?</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
-        <div style="background:var(--gris);border-radius:10px;padding:18px;text-align:center;"><div style="background:var(--azul);color:white;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;margin:0 auto 12px;">1</div><div style="font-weight:700;margin-bottom:6px;color:var(--azul);">Contacto inicial</div><div style="font-size:0.82rem;color:var(--texto-sec);">Escríbenos al WhatsApp <strong>311 685 7644</strong> o a <strong>york0705@hotmail.com</strong>.</div></div>
-        <div style="background:var(--gris);border-radius:10px;padding:18px;text-align:center;"><div style="background:var(--verde);color:white;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;margin:0 auto 12px;">2</div><div style="font-weight:700;margin-bottom:6px;color:var(--verde);">Envío de documentos</div><div style="font-size:0.82rem;color:var(--texto-sec);">Nos envías los documentos listados en la pestaña "Documentos".</div></div>
-        <div style="background:var(--gris);border-radius:10px;padding:18px;text-align:center;"><div style="background:var(--naranja);color:white;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;margin:0 auto 12px;">3</div><div style="font-weight:700;margin-bottom:6px;color:var(--naranja);">Elaboración y revisión</div><div style="font-size:0.82rem;color:var(--texto-sec);">Elaboramos la declaración y te enviamos el borrador para aprobación.</div></div>
-        <div style="background:var(--gris);border-radius:10px;padding:18px;text-align:center;"><div style="background:var(--rojo);color:white;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;margin:0 auto 12px;">4</div><div style="font-weight:700;margin-bottom:6px;color:var(--rojo);">Presentación ante DIAN</div><div style="font-size:0.82rem;color:var(--texto-sec);">Presentamos ante la DIAN y te entregamos el acuse de recibo.</div></div>
+
+      <div class="card">
+        <form class="search-form" id="deadline-form" novalidate>
+          <div class="field">
+            <label for="nit-digits">Últimos dos dígitos del NIT</label>
+            <input id="nit-digits" name="nit" type="text" inputmode="numeric" autocomplete="off" maxlength="2" pattern="[0-9]{2}" placeholder="Ejemplo: 67" aria-describedby="nit-help">
+            <span class="field-help" id="nit-help">Escribe exactamente dos números. Para 00, escribe ambos ceros.</span>
+          </div>
+          <button class="button" type="submit">Consultar fecha</button>
+        </form>
+        <div id="deadline-result" role="status" aria-live="polite" tabindex="-1" hidden></div>
       </div>
-    </div>
-    <div class="card">
-      <div class="card-title">⚡ Recuerda</div>
-      <div style="font-size:0.9rem;color:var(--texto-sec);line-height:1.9;">
-        <p>🕐 <strong>Contáctanos mínimo 15 días antes</strong> de tu fecha de vencimiento.</p>
-        <p>📎 Entre más completa la información, más ágil el proceso.</p>
-        <p>📲 <strong>¡No esperes al último día!</strong> Los sistemas de la DIAN se saturan al cierre.</p>
+
+      <details id="full-calendar">
+        <summary>Ver calendario completo de vencimientos</summary>
+        <div class="details-body">
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">Calendario de vencimientos de renta 2025 para personas naturales</caption>
+              <thead><tr><th scope="col">Dígitos NIT</th><th scope="col">Fecha límite</th><th scope="col">Estado</th></tr></thead>
+              <tbody id="calendar-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+      <div class="source-note">Fuente: <a href="https://www.dian.gov.co/Calendarios/Calendario_Tributario_2026.pdf" target="_blank" rel="noopener noreferrer">Calendario Tributario DIAN 2026</a>. Verificado el 22 de julio de 2026.</div>
+    </section>
+
+    <section class="page" id="page-documentos" role="tabpanel" aria-labelledby="heading-documentos" hidden>
+      <div class="page-heading">
+        <p class="eyebrow">Paso 3</p>
+        <h2 id="heading-documentos" tabindex="-1">Prepara y envía tus documentos</h2>
+        <p>Revisa lo que aplica a tu situación. La lista es orientativa: es posible que tu asesor solicite soportes adicionales.</p>
       </div>
-    </div>
-  </div>
 
-</div>
+      <div class="upload-panel">
+        <div>
+          <h3>Portal privado de carga</h3>
+          <p>Tu cédula completa se solicitará únicamente dentro del portal. Los archivos se almacenan en una carpeta privada sin acceso público a Drive.</p>
+          <p class="upload-meta">Se abrirá una pestaña nueva. Formatos: PDF, JPG, PNG, Word o Excel; máximo 8 MB por archivo.</p>
+        </div>
+        <a class="button button-green" href="https://script.google.com/macros/s/AKfycbzT2K7JvaKAfynYy4w0DUCRuxfCEsQtlYCT70Wzdv0aToB9_tE7rJL0N_yyshZRhNhVgA/exec" target="_blank" rel="noopener noreferrer">Abrir portal seguro ↗</a>
+      </div>
 
-<footer>
-  <p>Información preparada con fines orientativos. Consulte a su Contador Público para casos particulares. ·
-  <strong>Jorge Luis Estrada Barraza · TP-61684-T</strong> ·
-  📱 311 685 7644 · ✉️ york0705@hotmail.com · Año Gravable 2025</p>
-</footer>
+      <div class="card">
+        <h3>Lista de documentos por categoría</h3>
+        <p class="card-intro">Abre solamente las categorías relacionadas con tus ingresos, patrimonio y deducciones.</p>
+        <details>
+          <summary>Ingresos recibidos durante 2025</summary>
+          <div class="details-body"><ul class="doc-list">
+            <li>Certificado de ingresos y retenciones laborales, Formulario 220.</li>
+            <li>Certificados de honorarios, comisiones, servicios y otros pagos.</li>
+            <li>Certificados de rendimientos financieros, dividendos y participaciones.</li>
+            <li>Certificados de pensiones, cesantías, indemnizaciones o seguros.</li>
+            <li>Soportes de ingresos por arrendamientos, ventas u otras actividades.</li>
+          </ul></div>
+        </details>
+        <details>
+          <summary>Patrimonio y deudas al 31 de diciembre de 2025</summary>
+          <div class="details-body"><ul class="doc-list">
+            <li>Extractos y certificados de cuentas bancarias, CDT e inversiones.</li>
+            <li>Declaración de impuesto predial y escrituras de inmuebles.</li>
+            <li>Factura o soporte de adquisición de vehículos.</li>
+            <li>Relación de maquinaria, muebles, enseres y otros activos.</li>
+            <li>Pagarés, hipotecas y soportes de cuentas por cobrar o deudas.</li>
+          </ul></div>
+        </details>
+        <details>
+          <summary>Costos, gastos y deducciones</summary>
+          <div class="details-body"><ul class="doc-list">
+            <li>Facturas electrónicas o documentos equivalentes de costos y gastos.</li>
+            <li>Certificados de intereses de vivienda, medicina prepagada o seguros de salud.</li>
+            <li>Planillas PILA y certificados de aportes a seguridad social.</li>
+            <li>Certificados de cuentas AFC y aportes voluntarios a pensión.</li>
+            <li>Documentos que acrediten dependientes económicos.</li>
+          </ul></div>
+        </details>
+      </div>
 
-<script>
-  const vencimientos=[
-    {dig:"01-02",fecha:new Date(2026,7,12),label:"12 ago 2026"},
-    {dig:"03-04",fecha:new Date(2026,7,13),label:"13 ago 2026"},
-    {dig:"05-06",fecha:new Date(2026,7,14),label:"14 ago 2026"},
-    {dig:"07-08",fecha:new Date(2026,7,18),label:"18 ago 2026"},
-    {dig:"09-10",fecha:new Date(2026,7,19),label:"19 ago 2026"},
-    {dig:"11-12",fecha:new Date(2026,7,20),label:"20 ago 2026"},
-    {dig:"13-14",fecha:new Date(2026,7,21),label:"21 ago 2026"},
-    {dig:"15-16",fecha:new Date(2026,7,24),label:"24 ago 2026"},
-    {dig:"17-18",fecha:new Date(2026,7,26),label:"26 ago 2026"},
-    {dig:"19-20",fecha:new Date(2026,7,26),label:"26 ago 2026"},
-    {dig:"21-22",fecha:new Date(2026,7,27),label:"27 ago 2026"},
-    {dig:"23-24",fecha:new Date(2026,7,28),label:"28 ago 2026"},
-    {dig:"25-26",fecha:new Date(2026,7,31),label:"31 ago 2026"},
-    {dig:"27-28",fecha:new Date(2026,8,1), label:"1 sep 2026"},
-    {dig:"29-30",fecha:new Date(2026,8,2), label:"2 sep 2026"},
-    {dig:"31-32",fecha:new Date(2026,8,3), label:"3 sep 2026"},
-    {dig:"33-34",fecha:new Date(2026,8,4), label:"4 sep 2026"},
-    {dig:"35-36",fecha:new Date(2026,8,7), label:"7 sep 2026"},
-    {dig:"37-38",fecha:new Date(2026,8,8), label:"8 sep 2026"},
-    {dig:"39-40",fecha:new Date(2026,8,9), label:"9 sep 2026"},
-    {dig:"41-42",fecha:new Date(2026,8,10),label:"10 sep 2026"},
-    {dig:"43-44",fecha:new Date(2026,8,11),label:"11 sep 2026"},
-    {dig:"45-46",fecha:new Date(2026,8,14),label:"14 sep 2026"},
-    {dig:"47-48",fecha:new Date(2026,8,15),label:"15 sep 2026"},
-    {dig:"49-50",fecha:new Date(2026,8,16),label:"16 sep 2026"},
-    {dig:"51-52",fecha:new Date(2026,8,17),label:"17 sep 2026"},
-    {dig:"53-54",fecha:new Date(2026,8,18),label:"18 sep 2026"},
-    {dig:"55-56",fecha:new Date(2026,8,21),label:"21 sep 2026"},
-    {dig:"57-58",fecha:new Date(2026,8,22),label:"22 sep 2026"},
-    {dig:"59-60",fecha:new Date(2026,8,23),label:"23 sep 2026"},
-    {dig:"61-62",fecha:new Date(2026,8,24),label:"24 sep 2026"},
-    {dig:"63-64",fecha:new Date(2026,8,26),label:"26 sep 2026"},
-    {dig:"65-66",fecha:new Date(2026,8,28),label:"28 sep 2026"},
-    {dig:"67-68",fecha:new Date(2026,9,1), label:"1 oct 2026"},
-    {dig:"69-70",fecha:new Date(2026,9,2), label:"2 oct 2026"},
-    {dig:"71-72",fecha:new Date(2026,9,5), label:"5 oct 2026"},
-    {dig:"73-74",fecha:new Date(2026,9,6), label:"6 oct 2026"},
-    {dig:"75-76",fecha:new Date(2026,9,7), label:"7 oct 2026"},
-    {dig:"77-78",fecha:new Date(2026,9,8), label:"8 oct 2026"},
-    {dig:"79-80",fecha:new Date(2026,9,9), label:"9 oct 2026"},
-    {dig:"81-82",fecha:new Date(2026,9,13),label:"13 oct 2026"},
-    {dig:"83-84",fecha:new Date(2026,9,14),label:"14 oct 2026"},
-    {dig:"85-86",fecha:new Date(2026,9,15),label:"15 oct 2026"},
-    {dig:"87-88",fecha:new Date(2026,9,16),label:"16 oct 2026"},
-    {dig:"89-90",fecha:new Date(2026,9,19),label:"19 oct 2026"},
-    {dig:"91-92",fecha:new Date(2026,9,20),label:"20 oct 2026"},
-    {dig:"93-94",fecha:new Date(2026,9,21),label:"21 oct 2026"},
-    {dig:"95-96",fecha:new Date(2026,9,22),label:"22 oct 2026"},
-    {dig:"97-98",fecha:new Date(2026,9,23),label:"23 oct 2026"},
-    {dig:"99-00",fecha:new Date(2026,9,26),label:"26 oct 2026"}
-  ];
+      <div class="card">
+        <div class="checklist-header">
+          <div><h3>Mi checklist</h3><span class="field-help">El avance se guarda únicamente en este dispositivo y no incluye datos personales.</span></div>
+          <div><progress id="checklist-progress" value="0" max="10"></progress><div id="checklist-count" class="field-help">0 de 10 listos</div></div>
+        </div>
+        <div class="checklist" id="document-checklist">
+          <label class="check-item"><input type="checkbox" value="ingresos"><span>Certificados de ingresos y retenciones</span></label>
+          <label class="check-item"><input type="checkbox" value="bancos"><span>Extractos y certificados bancarios</span></label>
+          <label class="check-item"><input type="checkbox" value="inversiones"><span>Certificados de inversiones</span></label>
+          <label class="check-item"><input type="checkbox" value="inmuebles"><span>Predial, escrituras y soportes de inmuebles</span></label>
+          <label class="check-item"><input type="checkbox" value="vehiculos"><span>Soportes de vehículos y otros activos</span></label>
+          <label class="check-item"><input type="checkbox" value="deudas"><span>Soportes de deudas y cuentas por cobrar</span></label>
+          <label class="check-item"><input type="checkbox" value="seguridad"><span>Planillas y certificados de seguridad social</span></label>
+          <label class="check-item"><input type="checkbox" value="afc"><span>Certificados AFC y pensión voluntaria</span></label>
+          <label class="check-item"><input type="checkbox" value="salud"><span>Medicina prepagada e intereses de vivienda</span></label>
+          <label class="check-item"><input type="checkbox" value="dependientes"><span>Soportes de dependientes económicos</span></label>
+        </div>
+      </div>
+    </section>
 
-  const tbody=document.getElementById('tbody-venc');
-  const hoy=new Date();
-  const inicio=new Date(2026,7,12);
-  const fin=new Date(2026,9,26);
+    <section class="page" id="page-sanciones" role="tabpanel" aria-labelledby="heading-sanciones" hidden>
+      <div class="page-heading">
+        <p class="eyebrow">Información preventiva</p>
+        <h2 id="heading-sanciones" tabindex="-1">Entiende las sanciones sin tecnicismos innecesarios</h2>
+        <p>Los valores dependen de tu caso, de la actuación de la DIAN y de la fecha de pago. Usa el cálculo únicamente como orientación inicial.</p>
+      </div>
 
-  vencimientos.forEach(v=>{
-    const diff=Math.ceil((v.fecha-hoy)/(1000*60*60*24));
-    const mes=v.fecha.getMonth();
-    const mesTag=mes===7?'mes-agosto':mes===8?'mes-sept':'mes-oct';
-    const mesLabel=mes===7?'Agosto 2026':mes===8?'Septiembre 2026':'Octubre 2026';
-    let d;
-    if(diff<0)d='<span style="color:#9ca3af;font-size:0.82rem;">Vencido</span>';
-    else if(diff===0)d='<span style="color:var(--rojo);font-weight:700;">¡HOY!</span>';
-    else if(diff<=15)d=`<span style="color:var(--rojo);font-weight:700;">⚠️ ${diff} días</span>`;
-    else if(diff<=30)d=`<span style="color:var(--naranja);font-weight:700;">${diff} días</span>`;
-    else d=`<span style="color:var(--verde);">${diff} días</span>`;
-    tbody.innerHTML+=`<tr><td><span class="cc-num">${v.dig}</span></td><td><strong>${v.label}</strong></td><td><span class="mes-tag ${mesTag}">${mesLabel}</span></td><td>${d}</td></tr>`;
-  });
+      <div class="card">
+        <h3>Estimación por presentación tardía</h3>
+        <p class="card-intro">Caso estimable: declaración presentada antes de un emplazamiento de la DIAN y con impuesto a cargo.</p>
+        <form id="sanction-form" novalidate>
+          <div class="calculator-grid">
+            <div class="field">
+              <label for="tax-due">Impuesto a cargo</label>
+              <input id="tax-due" type="number" inputmode="numeric" min="1" step="1000" placeholder="Ejemplo: 5000000">
+            </div>
+            <div class="field">
+              <label for="late-months">Meses o fracciones de retraso</label>
+              <input id="late-months" type="number" inputmode="numeric" min="1" max="60" step="1" placeholder="Ejemplo: 2">
+            </div>
+          </div>
+          <div class="form-actions"><button class="button" type="submit">Calcular estimación</button></div>
+          <div id="sanction-result" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        </form>
+      </div>
 
-  const totalDias=(fin-inicio)/(1000*60*60*24);
-  const diasPasados=Math.max(0,Math.min(totalDias,(hoy-inicio)/(1000*60*60*24)));
-  document.getElementById('barra-progreso').style.width=Math.round((diasPasados/totalDias)*100)+'%';
+      <div class="sanction-overview">
+        <div class="sanction-item"><strong>Presentación tardía</strong><span>Antes del emplazamiento: 5% del impuesto por cada mes o fracción, con límites legales y sanción mínima.</span></div>
+        <div class="sanction-item"><strong>No declarar</strong><span>La base puede depender de consignaciones bancarias, ingresos brutos y la última declaración presentada.</span></div>
+        <div class="sanction-item"><strong>Intereses de mora</strong><span>Se calculan diariamente con la tasa legal vigente al momento del pago.</span></div>
+      </div>
 
-  function showTab(name,btn){
-    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-    document.getElementById('tab-'+name).classList.add('active');
-    if(btn)btn.classList.add('active');
-  }
+      <details>
+        <summary>¿Qué ocurre si no hay impuesto a cargo?</summary>
+        <div class="details-body"><p>La sanción puede calcularse sobre los ingresos brutos del período. Cuando tampoco existen ingresos, puede utilizarse el patrimonio líquido del año anterior. Debido a sus topes y condiciones, este escenario requiere revisión individual.</p></div>
+      </details>
+      <details>
+        <summary>¿Cuál es la sanción mínima en 2026?</summary>
+        <div class="details-body"><p>La sanción mínima general equivale a 10 UVT. Con una UVT 2026 de $52.374, el valor de referencia es <strong>$523.740</strong>, salvo las excepciones previstas en la norma.</p></div>
+      </details>
+      <details>
+        <summary>¿Qué pasa si debo corregir una declaración?</summary>
+        <div class="details-body"><p>Cuando la corrección aumenta el impuesto o disminuye el saldo a favor, la sanción puede ser del 10% o 20% de la diferencia, según el momento de la corrección y las actuaciones de la DIAN. La sanción se regula en el artículo 644 del Estatuto Tributario.</p></div>
+      </details>
+      <div class="source-note">Referencias: artículos 639, 641, 642, 643, 644 y 634 del Estatuto Tributario; <a href="https://normograma.dian.gov.co/dian/compilacion/docs/oficio_dian_2704_2025.htm" target="_blank" rel="noopener noreferrer">Normograma DIAN</a> y <a href="https://www.dian.gov.co/Prensa/Paginas/NG-Comunicado-de-Prensa-128-2025.aspx" target="_blank" rel="noopener noreferrer">UVT 2026</a>. Verificado el 22 de julio de 2026.</div>
+    </section>
 
-  function cerrarModal(){document.getElementById('modal-cc').classList.remove('visible');}
-  document.getElementById('modal-cc').addEventListener('click',function(e){if(e.target===this)cerrarModal();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrarModal();});
+    <section class="page" id="page-contacto" role="tabpanel" aria-labelledby="heading-contacto" hidden>
+      <div class="page-heading">
+        <p class="eyebrow">Acompañamiento</p>
+        <h2 id="heading-contacto" tabindex="-1">¿Necesitas ayuda con tu caso?</h2>
+        <p>Describe brevemente tu situación y te confirmaremos la disponibilidad para acompañarte.</p>
+      </div>
 
-  function irAVencimientos(){
-    cerrarModal();
-    const btn=document.querySelector('.tab-btn[onclick*="vencimientos"]');
-    showTab('vencimientos',btn);
-    window.scrollTo({top:0,behavior:'smooth'});
-    setTimeout(()=>{const hl=document.querySelector('.highlight-row');if(hl)hl.scrollIntoView({behavior:'smooth',block:'center'});},400);
-  }
+      <div class="contact-card">
+        <img src="logo-icono.jpg" alt="Expansión">
+        <div>
+          <h3>Néstor A. Molina Salazar</h3>
+          <p>Expansión · Asesoría tributaria · Barranquilla, Colombia</p>
+          <p>Atención con cita previa. Consulta la disponibilidad por WhatsApp o correo.</p>
+          <div class="contact-actions">
+            <a class="button" href="https://wa.me/573172481098?text=Hola%2C%20necesito%20orientaci%C3%B3n%20sobre%20mi%20declaraci%C3%B3n%20de%20renta%202025" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp ↗</a>
+            <a class="button" href="mailto:info@expansion.com.co?subject=Consulta%20declaraci%C3%B3n%20de%20renta%202025">Enviar correo</a>
+          </div>
+        </div>
+      </div>
 
-  let buscarTimer=null;
-  function buscarFecha(val){
-    clearTimeout(buscarTimer);
-    const div=document.getElementById('resultado-busqueda');
-    if(!val||val.length<1){div.classList.remove('visible');return;}
-    const num=parseInt(val,10);
-    if(isNaN(num)||num<0||num>99){div.innerHTML='⚠️ Ingresa un número entre 00 y 99';div.classList.add('visible');return;}
-    const cc2=num.toString().padStart(2,'0');
-    const found=vencimientos.find(v=>{const[a,b]=v.dig.split('-').map(x=>parseInt(x,10));return num>=a&&num<=b;});
-    if(!found){div.innerHTML='⚠️ Dígito no encontrado';div.classList.add('visible');return;}
-    const diff=Math.ceil((found.fecha-new Date())/(1000*60*60*24));
-    const at=diff<0?'— <span style="color:var(--rojo)">¡Vencida!</span>':diff===0?'— <span style="color:var(--rojo)">¡Vence HOY!</span>':diff<=15?`— <span style="color:var(--rojo)">⚠️ Faltan ${diff} días</span>`:`— Faltan ${diff} días`;
-    div.innerHTML=`📅 <strong>${cc2}</strong>: <strong>${found.label}</strong> ${at}`;
-    div.classList.add('visible');
-    const rows=document.querySelectorAll('#tbody-venc tr');
-    rows.forEach(r=>r.classList.remove('highlight-row'));
-    const idx=vencimientos.indexOf(found);
-    if(rows[idx])rows[idx].classList.add('highlight-row');
-    buscarTimer=setTimeout(()=>{
-      document.getElementById('modal-cc-num').textContent='Cédula terminada en: '+cc2;
-      document.getElementById('modal-fecha-txt').textContent=found.label.toUpperCase();
-      const badge=document.getElementById('modal-dias-badge');
-      if(diff<0){badge.textContent='Plazo vencido';badge.className='modal-dias vencido';}
-      else if(diff===0){badge.textContent='⚠️ ¡Vence HOY!';badge.className='modal-dias urgente';}
-      else if(diff<=15){badge.textContent=`⚠️ Faltan ${diff} días — ¡Actúa ya!`;badge.className='modal-dias urgente';}
-      else if(diff<=30){badge.textContent=`⏰ Faltan ${diff} días`;badge.className='modal-dias pronto';}
-      else{badge.textContent=`✅ Faltan ${diff} días`;badge.className='modal-dias ok';}
-      document.getElementById('modal-aviso-txt').innerHTML=
-        diff<0?'⛔ La fecha límite ya pasó. Presentar ahora implica sanción por extemporaneidad. Contáctanos de inmediato.':
-        diff<=15?'⚠️ Tu plazo está muy próximo. Contáctanos HOY para garantizar la presentación oportuna.':
-        diff<=30?'📞 Tienes menos de un mes. Reúne tus documentos y agenda cita con tu contador.':
-        '👍 Aún tienes tiempo. Empieza a recopilar documentos para evitar contratiempos.';
-      document.getElementById('modal-cc').classList.add('visible');
-    },600);
-  }
-</script>
+      <div class="card" style="margin-top:22px">
+        <h3>Así es el proceso</h3>
+        <p class="card-intro">Puedes entrar directamente al paso que necesitas.</p>
+        <div class="process-grid">
+          <button class="process-step" type="button" data-go="obligados"><span class="step-number">1</span><strong>Diagnóstico</strong><span>Confirmamos si debes declarar y revisamos tu situación.</span></button>
+          <button class="process-step" type="button" data-go="documentos"><span class="step-number">2</span><strong>Documentos</strong><span>Preparas y envías tus soportes mediante el portal privado.</span></button>
+          <div class="process-step"><span class="step-number">3</span><strong>Elaboración y revisión</strong><span>Se prepara el borrador y se valida contigo antes de presentar.</span></div>
+          <div class="process-step"><span class="step-number">4</span><strong>Presentación</strong><span>Recibes el acuse y los documentos finales del trámite.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Información orientativa; no reemplaza asesoría tributaria individual. <strong>Expansión · Barranquilla</strong> · 317 248 1098 · info@expansion.com.co</p>
+  </footer>
+
+  <noscript><p style="padding:20px;text-align:center">Activa JavaScript para usar el diagnóstico, consultar fechas y guardar el checklist.</p></noscript>
+
+  <script>
+    const ROUTES={inicio:'Inicio',obligados:'¿Debo declarar?',vencimientos:'Vencimientos',documentos:'Documentos',sanciones:'Sanciones',contacto:'Contacto'};
+    const routeButtons=[...document.querySelectorAll('[data-route]')];
+    const pages=[...document.querySelectorAll('.page')];
+    const menuButton=document.getElementById('menu-button');
+    const drawer=document.getElementById('mobile-drawer');
+    const backdrop=document.getElementById('drawer-backdrop');
+    let lastFocused=null;
+
+    function renderRoute(route,{focus=true}={}){
+      if(!ROUTES[route])route='inicio';
+      pages.forEach(page=>{
+        const active=page.id==='page-'+route;
+        page.hidden=!active;
+        page.setAttribute('aria-hidden',String(!active));
+      });
+      routeButtons.forEach(button=>{
+        const active=button.dataset.route===route;
+        button.setAttribute('aria-selected',String(active));
+        button.tabIndex=active?0:-1;
+      });
+      document.getElementById('mobile-current').textContent=ROUTES[route];
+      document.title=ROUTES[route]+' | Declaración de Renta 2025 · Expansión';
+      closeDrawer(false);
+      if(focus){
+        const heading=document.querySelector('#page-'+route+' h2');
+        if(heading)heading.focus({preventScroll:true});
+        window.scrollTo({top:0,behavior:'smooth'});
+      }
+    }
+
+    function navigate(route,focusId){
+      if(!ROUTES[route])route='inicio';
+      history.pushState({route},'',location.pathname+location.search+'#'+route);
+      renderRoute(route);
+      if(focusId)setTimeout(()=>document.getElementById(focusId)?.focus(),250);
+    }
+
+    routeButtons.forEach(button=>button.addEventListener('click',()=>navigate(button.dataset.route)));
+    document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>navigate(button.dataset.go,button.dataset.focus)));
+    window.addEventListener('popstate',()=>renderRoute(location.hash.slice(1)||'inicio'));
+
+    function openDrawer(){
+      lastFocused=document.activeElement;
+      drawer.hidden=false;backdrop.hidden=false;
+      drawer.setAttribute('aria-hidden','false');
+      menuButton.setAttribute('aria-expanded','true');
+      document.body.style.overflow='hidden';
+      drawer.querySelector('.drawer-close').focus();
+    }
+    function closeDrawer(restore=true){
+      if(drawer.hidden)return;
+      drawer.hidden=true;backdrop.hidden=true;
+      drawer.setAttribute('aria-hidden','true');
+      menuButton.setAttribute('aria-expanded','false');
+      document.body.style.overflow='';
+      if(restore&&lastFocused)lastFocused.focus();
+    }
+    menuButton.addEventListener('click',openDrawer);
+    backdrop.addEventListener('click',()=>closeDrawer());
+    drawer.querySelector('.drawer-close').addEventListener('click',()=>closeDrawer());
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&!drawer.hidden)closeDrawer();
+      if(event.key==='Tab'&&!drawer.hidden){
+        const focusable=[...drawer.querySelectorAll('button:not([disabled])')];
+        const first=focusable[0],last=focusable[focusable.length-1];
+        if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+        else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+      }
+    });
+
+    const obligationForm=document.getElementById('obligation-form');
+    const obligationResult=document.getElementById('obligation-result');
+    const obligationQuestions=['iva','patrimonio','ingresos','tarjetas','compras','consignaciones'];
+    obligationForm.addEventListener('submit',event=>{
+      event.preventDefault();
+      const data=new FormData(obligationForm);
+      const values=obligationQuestions.map(name=>data.get(name));
+      obligationResult.hidden=false;
+      if(values.some(value=>!value)){
+        obligationResult.className='result-box error';
+        obligationResult.innerHTML='<strong>Completa todas las preguntas</strong>Selecciona Sí, No o No sé en cada condición para obtener una orientación.';
+      }else if(values.includes('si')){
+        obligationResult.className='result-box warning';
+        obligationResult.innerHTML='<strong>Es probable que debas declarar renta</strong>Marcaste al menos una condición que genera obligación. Reúne tus documentos y solicita una revisión antes de tu vencimiento.';
+      }else if(values.includes('nose')){
+        obligationResult.className='result-box warning';
+        obligationResult.innerHTML='<strong>Aún no es posible concluir</strong>Necesitas confirmar las cifras que marcaste como “No sé”. Revisa extractos, certificados y movimientos de 2025.';
+      }else{
+        obligationResult.className='result-box success';
+        obligationResult.innerHTML='<strong>Con estas respuestas, probablemente no estás obligado</strong>El resultado supone que eres residente fiscal en Colombia y no existen condiciones especiales. Conserva los soportes y confirma tu caso si tienes dudas.';
+      }
+      obligationResult.focus();
+    });
+    obligationForm.addEventListener('reset',()=>{obligationResult.hidden=true;obligationResult.innerHTML='';});
+
+    const deadlines=[
+      ['01-02','2026-08-12','12 de agosto de 2026'],['03-04','2026-08-13','13 de agosto de 2026'],
+      ['05-06','2026-08-14','14 de agosto de 2026'],['07-08','2026-08-18','18 de agosto de 2026'],
+      ['09-10','2026-08-19','19 de agosto de 2026'],['11-12','2026-08-20','20 de agosto de 2026'],
+      ['13-14','2026-08-21','21 de agosto de 2026'],['15-16','2026-08-24','24 de agosto de 2026'],
+      ['17-18','2026-08-25','25 de agosto de 2026'],['19-20','2026-08-26','26 de agosto de 2026'],
+      ['21-22','2026-08-27','27 de agosto de 2026'],['23-24','2026-08-28','28 de agosto de 2026'],
+      ['25-26','2026-08-31','31 de agosto de 2026'],['27-28','2026-09-01','1 de septiembre de 2026'],
+      ['29-30','2026-09-02','2 de septiembre de 2026'],['31-32','2026-09-03','3 de septiembre de 2026'],
+      ['33-34','2026-09-04','4 de septiembre de 2026'],['35-36','2026-09-07','7 de septiembre de 2026'],
+      ['37-38','2026-09-08','8 de septiembre de 2026'],['39-40','2026-09-09','9 de septiembre de 2026'],
+      ['41-42','2026-09-10','10 de septiembre de 2026'],['43-44','2026-09-11','11 de septiembre de 2026'],
+      ['45-46','2026-09-14','14 de septiembre de 2026'],['47-48','2026-09-15','15 de septiembre de 2026'],
+      ['49-50','2026-09-16','16 de septiembre de 2026'],['51-52','2026-09-17','17 de septiembre de 2026'],
+      ['53-54','2026-09-18','18 de septiembre de 2026'],['55-56','2026-09-21','21 de septiembre de 2026'],
+      ['57-58','2026-09-22','22 de septiembre de 2026'],['59-60','2026-09-23','23 de septiembre de 2026'],
+      ['61-62','2026-09-24','24 de septiembre de 2026'],['63-64','2026-09-25','25 de septiembre de 2026'],
+      ['65-66','2026-09-28','28 de septiembre de 2026'],['67-68','2026-10-01','1 de octubre de 2026'],
+      ['69-70','2026-10-02','2 de octubre de 2026'],['71-72','2026-10-05','5 de octubre de 2026'],
+      ['73-74','2026-10-06','6 de octubre de 2026'],['75-76','2026-10-07','7 de octubre de 2026'],
+      ['77-78','2026-10-08','8 de octubre de 2026'],['79-80','2026-10-09','9 de octubre de 2026'],
+      ['81-82','2026-10-13','13 de octubre de 2026'],['83-84','2026-10-14','14 de octubre de 2026'],
+      ['85-86','2026-10-15','15 de octubre de 2026'],['87-88','2026-10-16','16 de octubre de 2026'],
+      ['89-90','2026-10-19','19 de octubre de 2026'],['91-92','2026-10-20','20 de octubre de 2026'],
+      ['93-94','2026-10-21','21 de octubre de 2026'],['95-96','2026-10-22','22 de octubre de 2026'],
+      ['97-98','2026-10-23','23 de octubre de 2026'],['99-00','2026-10-26','26 de octubre de 2026']
+    ].map(item=>({range:item[0],iso:item[1],label:item[2],digits:item[0].split('-')}));
+
+    const calendarBody=document.getElementById('calendar-body');
+    const today=new Date();today.setHours(0,0,0,0);
+    function deadlineStatus(item){
+      const date=new Date(item.iso+'T12:00:00');
+      const days=Math.ceil((date-today)/86400000);
+      if(days<0)return 'Plazo vencido';
+      if(days===0)return 'Vence hoy';
+      return 'Faltan '+days+' días';
+    }
+    deadlines.forEach(item=>{
+      const row=document.createElement('tr');
+      row.dataset.range=item.range;
+      row.innerHTML='<td><strong>'+item.range+'</strong></td><td>'+item.label+'</td><td>'+deadlineStatus(item)+'</td>';
+      calendarBody.appendChild(row);
+    });
+
+    const deadlineForm=document.getElementById('deadline-form');
+    const digitsInput=document.getElementById('nit-digits');
+    const deadlineResult=document.getElementById('deadline-result');
+    digitsInput.addEventListener('input',()=>{digitsInput.value=digitsInput.value.replace(/\D/g,'').slice(0,2);});
+    deadlineForm.addEventListener('submit',event=>{
+      event.preventDefault();
+      const code=digitsInput.value;
+      deadlineResult.hidden=false;
+      deadlineResult.className='result-box error';
+      if(!/^\d{2}$/.test(code)){
+        deadlineResult.innerHTML='<strong>Escribe exactamente dos dígitos</strong>Ejemplos válidos: 03, 67 o 00.';
+        deadlineResult.focus();return;
+      }
+      const found=deadlines.find(item=>item.digits.includes(code));
+      if(!found){
+        deadlineResult.innerHTML='<strong>No encontramos esos dígitos</strong>Revisa el número e inténtalo nuevamente.';
+        deadlineResult.focus();return;
+      }
+      deadlineResult.className='deadline-result';
+      deadlineResult.innerHTML='<span class="status-pill">NIT terminado en '+code+'</span><div class="deadline-date">'+found.label+'</div><strong>'+deadlineStatus(found)+'</strong><p>Procura entregar tus documentos al menos 15 días antes para evitar contratiempos.</p>';
+      document.querySelectorAll('#calendar-body tr').forEach(row=>row.classList.toggle('highlight-row',row.dataset.range===found.range));
+      deadlineResult.focus();
+    });
+
+    const checklist=[...document.querySelectorAll('#document-checklist input[type="checkbox"]')];
+    const checklistProgress=document.getElementById('checklist-progress');
+    const checklistCount=document.getElementById('checklist-count');
+    function loadChecklist(){
+      try{
+        const saved=JSON.parse(localStorage.getItem('renta2025Checklist')||'[]');
+        checklist.forEach(item=>item.checked=saved.includes(item.value));
+      }catch(_error){}
+      updateChecklist(false);
+    }
+    function updateChecklist(save=true){
+      const checked=checklist.filter(item=>item.checked);
+      checklistProgress.value=checked.length;
+      checklistCount.textContent=checked.length+' de '+checklist.length+' listos';
+      if(save){try{localStorage.setItem('renta2025Checklist',JSON.stringify(checked.map(item=>item.value)));}catch(_error){}}
+    }
+    checklist.forEach(item=>item.addEventListener('change',()=>updateChecklist()));
+    loadChecklist();
+
+    const sanctionForm=document.getElementById('sanction-form');
+    const sanctionResult=document.getElementById('sanction-result');
+    const formatCurrency=value=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(value);
+    sanctionForm.addEventListener('submit',event=>{
+      event.preventDefault();
+      const tax=Number(document.getElementById('tax-due').value);
+      const months=Number(document.getElementById('late-months').value);
+      sanctionResult.hidden=false;
+      if(!Number.isFinite(tax)||tax<=0||!Number.isInteger(months)||months<1||months>60){
+        sanctionResult.className='result-box error';
+        sanctionResult.innerHTML='<strong>Revisa los datos</strong>Ingresa un impuesto mayor que cero y entre 1 y 60 meses o fracciones.';
+      }else{
+        const percentage=Math.min(tax,tax*.05*months);
+        const estimate=Math.max(523740,percentage);
+        sanctionResult.className='result-box warning';
+        sanctionResult.innerHTML='<strong>Estimación inicial: '+formatCurrency(estimate)+'</strong>Corresponde al 5% por mes o fracción, con tope del 100% del impuesto y sanción mínima general de 10 UVT 2026. No incluye intereses de mora, reducciones, emplazamientos ni condiciones particulares.';
+      }
+      sanctionResult.focus();
+    });
+
+    renderRoute(location.hash.slice(1)||'inicio',{focus:false});
+  </script>
 </body>
 </html>
