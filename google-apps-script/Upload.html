@@ -86,7 +86,7 @@
       <label for="archivos">Selecciona uno o varios archivos</label>
       <div class="drop-zone">
         <input id="archivos" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx" aria-describedby="file-help file-summary">
-        <p class="help" id="file-help">PDF, JPG, PNG, Word o Excel. Máximo 8 MB por archivo.</p>
+        <p class="help" id="file-help">PDF, JPG, PNG, Word o Excel. Máximo 8 MB por archivo. Puedes seleccionar varios a la vez o volver a abrir este cuadro para ir agregando más.</p>
       </div>
       <div id="file-summary" class="help" role="status" aria-live="polite">Aún no has seleccionado archivos.</div>
       <div id="file-list" class="file-list"></div>
@@ -135,7 +135,11 @@
       fileInput.value='';
       return;
     }
-    selectedFiles=incoming;
+    incoming.forEach(file=>{
+      const yaExiste=selectedFiles.some(existing=>existing.name===file.name&&existing.size===file.size);
+      if(!yaExiste)selectedFiles.push(file);
+    });
+    fileInput.value='';
     renderFiles();
     clearState();
   });
