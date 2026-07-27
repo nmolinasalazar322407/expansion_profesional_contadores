@@ -6,8 +6,8 @@
   <meta name="description" content="Guía práctica para personas naturales: obligación de declarar renta, vencimientos, documentos, sanciones y acompañamiento tributario.">
   <title>Declaración de Renta 2025 | Expansión</title>
   <meta name="theme-color" content="#0757a5">
-  <link rel="icon" type="image/jpeg" href="logo-icono.jpg">
-  <link rel="apple-touch-icon" href="logo-icono.jpg">
+  <link rel="icon" type="image/jpeg" href="logo-icono.jpg" id="icon-link">
+  <link rel="apple-touch-icon" href="logo-icono.jpg" id="apple-icon-link">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -228,7 +228,7 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand">
-        <img class="brand-logo" src="logo-icono.jpg" alt="Expansión">
+        <img class="brand-logo" src="logo-icono.jpg" alt="" id="brand-logo-img">
         <div>
           <p class="brand-title">Declaración de Renta</p>
           <p class="brand-subtitle">Personas naturales · Año gravable 2025</p>
@@ -436,7 +436,7 @@
           <p>Tu cédula completa se solicitará únicamente dentro del portal. Los archivos se almacenan en una carpeta privada sin acceso público a Drive.</p>
           <p class="upload-meta">Se abrirá una pestaña nueva. Formatos: PDF, JPG, PNG, Word o Excel; máximo 8 MB por archivo.</p>
         </div>
-        <a class="button button-green" href="https://script.google.com/macros/s/AKfycbymn0Cs4ClYpDhf1Zkl2BYaLA0Cr0R4ipRi9Z1rNLQI78qqY9nrMkc4UJlj5RoFuUjIAA/exec" target="_blank" rel="noopener noreferrer">Abrir portal seguro ↗</a>
+        <a class="button button-green" id="upload-portal-link" href="https://script.google.com/macros/s/AKfycbymn0Cs4ClYpDhf1Zkl2BYaLA0Cr0R4ipRi9Z1rNLQI78qqY9nrMkc4UJlj5RoFuUjIAA/exec" target="_blank" rel="noopener noreferrer">Abrir portal seguro ↗</a>
       </div>
 
       <div class="card">
@@ -549,14 +549,15 @@
       </div>
 
       <div class="contact-card">
-        <img src="logo-icono.jpg" alt="Expansión">
+        <img src="logo-icono.jpg" alt="" id="contact-logo-img">
         <div>
-          <h3>Néstor A. Molina Salazar</h3>
-          <p>Expansión · Asesoría tributaria · Barranquilla, Colombia</p>
+          <h3 id="contact-name">Néstor A. Molina Salazar</h3>
+          <p id="contact-subtitle">Expansión · Asesoría tributaria · Barranquilla, Colombia</p>
+          <p id="contact-address" hidden></p>
           <p>Atención con cita previa. Consulta la disponibilidad por WhatsApp o correo.</p>
           <div class="contact-actions">
-            <a class="button" href="https://wa.me/573172481098?text=Hola%2C%20necesito%20orientaci%C3%B3n%20sobre%20mi%20declaraci%C3%B3n%20de%20renta%202025" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp ↗</a>
-            <a class="button" href="mailto:info@expansion.com.co?subject=Consulta%20declaraci%C3%B3n%20de%20renta%202025">Enviar correo</a>
+            <a class="button" id="whatsapp-link" href="https://wa.me/573172481098?text=Hola%2C%20necesito%20orientaci%C3%B3n%20sobre%20mi%20declaraci%C3%B3n%20de%20renta%202025" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp ↗</a>
+            <a class="button" id="email-link" href="mailto:info@expansion.com.co?subject=Consulta%20declaraci%C3%B3n%20de%20renta%202025">Enviar correo</a>
           </div>
         </div>
       </div>
@@ -575,7 +576,7 @@
   </main>
 
   <footer>
-    <p>Información orientativa; no reemplaza asesoría tributaria individual. <strong>Expansión · Barranquilla</strong> · 317 248 1098 · info@expansion.com.co</p>
+    <p>Información orientativa; no reemplaza asesoría tributaria individual. <strong id="footer-contact">Expansión · Barranquilla · 317 248 1098 · info@expansion.com.co</strong></p>
   </footer>
 
   <noscript><p style="padding:20px;text-align:center">Activa JavaScript para usar el diagnóstico, consultar fechas y guardar el checklist.</p></noscript>
@@ -784,6 +785,88 @@
     });
 
     renderRoute(location.hash.slice(1)||'inicio',{focus:false});
+
+    // --- Configuración del contador (personalización) ---------------------
+    // Reemplaza PORTAL_URL por la URL /exec del despliegue "portal público"
+    // (page=upload / page=config) de tu propio proyecto de Apps Script.
+    const PORTAL_URL='https://script.google.com/macros/s/AKfycbymn0Cs4ClYpDhf1Zkl2BYaLA0Cr0R4ipRi9Z1rNLQI78qqY9nrMkc4UJlj5RoFuUjIAA/exec';
+    const DEFAULT_BRAND={
+      nombreContador:'Néstor A. Molina Salazar',
+      tituloProfesional:'Asesoría tributaria',
+      nombreEmpresa:'Expansión',
+      ciudad:'Barranquilla, Colombia',
+      direccion:'',
+      telefono:'317 248 1098',
+      whatsapp:'573172481098',
+      correo:'info@expansion.com.co',
+      logoUrl:'',
+      colorPrimario:'#0757a5',
+      colorSecundario:'#13733f'
+    };
+
+    function hexToRgb_(hex){const n=parseInt(String(hex||'').replace('#',''),16);return[(n>>16)&255,(n>>8)&255,n&255];}
+    function mixColor_(hex,target,amount){
+      const[r,g,b]=hexToRgb_(hex),[tr,tg,tb]=hexToRgb_(target);
+      const round=v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0');
+      return '#'+round(r+(tr-r)*amount)+round(g+(tg-g)*amount)+round(b+(tb-b)*amount);
+    }
+    function applyBrandColors_(primario,secundario){
+      if(!/^#[0-9a-fA-F]{6}$/.test(primario||'')||!/^#[0-9a-fA-F]{6}$/.test(secundario||''))return;
+      const root=document.documentElement.style;
+      root.setProperty('--azul',primario);
+      root.setProperty('--azul-oscuro',mixColor_(primario,'#000000',.25));
+      root.setProperty('--azul-claro',mixColor_(primario,'#ffffff',.92));
+      root.setProperty('--verde',secundario);
+      root.setProperty('--verde-claro',mixColor_(secundario,'#ffffff',.92));
+    }
+
+    function cargarConfiguracionPublica_(){
+      return new Promise(resolve=>{
+        if(!PORTAL_URL||PORTAL_URL.indexOf('PEGAR_AQUI')!==-1){resolve(null);return;}
+        const callbackName='onPortalConfig_'+Date.now();
+        const script=document.createElement('script');
+        const timeout=setTimeout(()=>{cleanup();resolve(null);},4000);
+        function cleanup(){delete window[callbackName];script.remove();clearTimeout(timeout);}
+        window[callbackName]=data=>{cleanup();resolve(data);};
+        script.src=PORTAL_URL+(PORTAL_URL.indexOf('?')===-1?'?':'&')+'page=config&callback='+callbackName;
+        script.onerror=()=>{cleanup();resolve(null);};
+        document.body.appendChild(script);
+      });
+    }
+
+    function applyBrand_(brand){
+      const logo=brand.logoUrl||'logo-icono.jpg';
+      document.getElementById('brand-logo-img').src=logo;
+      document.getElementById('contact-logo-img').src=logo;
+      document.getElementById('icon-link').href=logo;
+      document.getElementById('apple-icon-link').href=logo;
+
+      document.getElementById('contact-name').textContent=brand.nombreContador||'';
+      const partesSubtitulo=[brand.nombreEmpresa,brand.tituloProfesional,brand.ciudad].filter(Boolean);
+      document.getElementById('contact-subtitle').textContent=partesSubtitulo.join(' · ');
+      const addressEl=document.getElementById('contact-address');
+      if(brand.direccion){addressEl.textContent=brand.direccion;addressEl.hidden=false;}else{addressEl.hidden=true;}
+
+      const waLink=document.getElementById('whatsapp-link');
+      const waDigits=String(brand.whatsapp||'').replace(/\D/g,'');
+      if(waDigits){waLink.href='https://wa.me/'+waDigits+'?text=Hola%2C%20necesito%20orientaci%C3%B3n%20sobre%20mi%20declaraci%C3%B3n%20de%20renta%202025';waLink.hidden=false;}else{waLink.hidden=true;}
+
+      const mailLink=document.getElementById('email-link');
+      if(brand.correo){mailLink.href='mailto:'+brand.correo+'?subject=Consulta%20declaraci%C3%B3n%20de%20renta%202025';mailLink.hidden=false;}else{mailLink.hidden=true;}
+
+      const partesFooter=[brand.nombreEmpresa||brand.nombreContador,brand.ciudad,brand.telefono,brand.correo].filter(Boolean);
+      document.getElementById('footer-contact').textContent=partesFooter.join(' · ');
+
+      const uploadLink=document.getElementById('upload-portal-link');
+      if(PORTAL_URL&&PORTAL_URL.indexOf('PEGAR_AQUI')===-1)uploadLink.href=PORTAL_URL;
+
+      applyBrandColors_(brand.colorPrimario,brand.colorSecundario);
+    }
+
+    applyBrand_(DEFAULT_BRAND);
+    cargarConfiguracionPublica_().then(remoto=>{
+      if(remoto&&remoto.configurado)applyBrand_(Object.assign({},DEFAULT_BRAND,remoto));
+    });
   </script>
 </body>
 </html>

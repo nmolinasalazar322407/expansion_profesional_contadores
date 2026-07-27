@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Panel del contador</title>
+  <style>
+    :root{--azul:#0757a5;--azul-oscuro:#063f77;--azul-claro:#eaf3fc;--verde:#13733f;--verde-claro:#eaf7ef;--gris:#f3f6fa;--borde:#d7e0ea;--texto:#273242;--texto-sec:#536174;--rojo:#b42318;--rojo-claro:#fff0ef}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--gris);font-family:Arial,sans-serif;color:var(--texto);line-height:1.5}
+    button,input,select{font:inherit}
+    :focus-visible{outline:3px solid #f5a623;outline-offset:3px}
+    main{max-width:720px;margin:24px auto;padding:0 16px 40px}
+    .card{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:clamp(20px,5vw,34px);box-shadow:0 10px 30px rgba(6,63,119,.1)}
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:20px;color:var(--azul-oscuro);font-weight:700}
+    .brand-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--verde),var(--azul));display:grid;place-items:center;color:#fff;font-size:1.25rem;font-weight:800}
+    h1{color:var(--azul-oscuro);font-size:clamp(1.4rem,5vw,1.9rem);line-height:1.2;margin:0 0 8px}
+    .intro{color:var(--texto-sec);margin:0 0 20px}
+    .viewer{font-size:.85rem;color:var(--texto-sec);background:var(--gris);border-radius:9px;padding:9px 12px;margin-bottom:20px}
+    .viewer strong{color:var(--texto)}
+    .state{border-radius:10px;padding:16px;line-height:1.5}
+    .state.error{background:var(--rojo-claro);color:var(--rojo);border-left:4px solid var(--rojo)}
+    .state.warning{background:#fff3e5;color:#9a4a00;border-left:4px solid #9a4a00}
+    .state.ok{background:var(--verde-claro);color:#0b5a30;border-left:4px solid var(--verde)}
+    .state{display:none;margin-top:14px}
+    .state.visible{display:block}
+    .primary{min-height:48px;border:2px solid var(--azul);border-radius:10px;background:var(--azul);color:#fff;padding:11px 18px;font-weight:700;cursor:pointer}
+    .primary:hover{background:var(--azul-oscuro);border-color:var(--azul-oscuro)}
+    .secondary{min-height:44px;border:2px solid var(--borde);border-radius:9px;background:#fff;color:var(--azul);padding:9px 16px;font-weight:700;cursor:pointer}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    fieldset{border:0;padding:0;margin:0}
+    label{display:block;font-weight:700;font-size:.9rem;margin:15px 0 6px}
+    input[type="text"],input[type="email"],input[type="url"]{width:100%;min-height:46px;padding:11px 12px;border:2px solid var(--borde);border-radius:9px;color:var(--texto)}
+    input[type="color"]{width:64px;height:44px;border:2px solid var(--borde);border-radius:9px;padding:2px;background:#fff}
+    input:focus{border-color:var(--azul);outline:3px solid rgba(7,87,165,.14)}
+    .help{font-size:.78rem;color:var(--texto-sec);margin:5px 0 0}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+    .color-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .color-field{display:flex;align-items:center;gap:10px}
+    .actions{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+    .deployment-url{font-size:.78rem;color:var(--texto-sec);word-break:break-all;background:var(--gris);border-radius:8px;padding:9px 11px;margin-top:6px}
+    @media(max-width:560px){.grid-2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <section class="card" aria-labelledby="page-title">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">e</span> Panel del contador</div>
+    <h1 id="page-title">Configuración del portal</h1>
+    <p class="intro">Desde aquí controlas los datos que ven tus clientes: nombre, dirección, contacto, logo y colores.</p>
+
+    <? if (!viewerEmail) { ?>
+      <div class="state visible error">
+        <strong>No se detectó tu cuenta de Google.</strong>
+        <p>Este panel debe abrirse desde la URL de administración (la del despliegue configurado como "Ejecutar como: Usuario que accede"), no desde el portal público de carga de documentos.</p>
+        <p>Verifica que iniciaste sesión con tu cuenta de Google y vuelve a intentarlo.</p>
+      </div>
+      <div class="actions"><button class="secondary" type="button" onclick="location.reload()">Volver a intentar</button></div>
+
+    <? } else if (!ownerEmail) { ?>
+      <div class="viewer">Cuenta detectada: <strong><?= viewerEmail ?></strong></div>
+      <div class="state visible warning">
+        <strong>Este portal aún no tiene administrador.</strong>
+        <p>Puedes reclamarlo ahora con la cuenta de Google con la que iniciaste sesión. Esta acción solo puede hacerse una vez y no se puede deshacer desde este panel.</p>
+      </div>
+      <div class="actions"><button class="primary" id="reclamar-btn" type="button">Usar esta cuenta como administradora</button></div>
+      <div id="reclamar-estado" class="state" role="status" aria-live="polite"></div>
+
+    <? } else if (!esPropietario) { ?>
+      <div class="viewer">Cuenta detectada: <strong><?= viewerEmail ?></strong></div>
+      <div class="state visible error">
+        <strong>Acceso restringido.</strong>
+        <p>Este portal ya está configurado por otra cuenta de Google. Si crees que esto es un error, cierra sesión en Google e ingresa nuevamente con la cuenta administradora correcta.</p>
+      </div>
+
+    <? } else { ?>
+      <div class="viewer">Sesión activa: <strong><?= viewerEmail ?></strong> (administrador)</div>
+
+      <form id="config-form" novalidate>
+        <h2 style="color:var(--azul-oscuro);font-size:1.05rem;margin:0 0 4px">Datos que verán tus clientes</h2>
+
+        <label for="nombreContador">Nombre del contador</label>
+        <input id="nombreContador" type="text" required maxlength="120" placeholder="Ejemplo: Néstor A. Molina Salazar">
+
+        <div class="grid-2">
+          <div>
+            <label for="tituloProfesional">Título profesional</label>
+            <input id="tituloProfesional" type="text" maxlength="80" placeholder="Contador Público">
+          </div>
+          <div>
+            <label for="nombreEmpresa">Nombre de la firma (opcional)</label>
+            <input id="nombreEmpresa" type="text" maxlength="120" placeholder="Ejemplo: Expansión">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="ciudad">Ciudad</label>
+            <input id="ciudad" type="text" maxlength="80" placeholder="Barranquilla, Colombia">
+          </div>
+          <div>
+            <label for="direccion">Dirección (opcional)</label>
+            <input id="direccion" type="text" maxlength="160" placeholder="Dirección de la oficina">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" type="text" maxlength="30" placeholder="317 248 1098">
+          </div>
+          <div>
+            <label for="whatsapp">WhatsApp (con indicativo)</label>
+            <input id="whatsapp" type="text" maxlength="20" placeholder="573172481098">
+          </div>
+        </div>
+
+        <label for="correo">Correo de contacto</label>
+        <input id="correo" type="email" maxlength="150" placeholder="info@tuempresa.com">
+        <p class="help">A este correo llegarán las respuestas cuando tus clientes contesten la confirmación de carga.</p>
+
+        <label for="logoUrl">URL del logo (https, opcional)</label>
+        <input id="logoUrl" type="url" maxlength="300" placeholder="https://...">
+        <p class="help">Si lo dejas vacío se usará el logo predeterminado del sitio.</p>
+
+        <label>Colores de marca</label>
+        <div class="color-row">
+          <div class="color-field"><input id="colorPrimario" type="color" value="#0757a5"><span class="help">Primario</span></div>
+          <div class="color-field"><input id="colorSecundario" type="color" value="#13733f"><span class="help">Secundario</span></div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="guardar-btn" type="submit">Guardar configuración</button>
+        </div>
+        <div id="config-estado" class="state" role="status" aria-live="polite"></div>
+      </form>
+
+      <p class="help" style="margin-top:22px">URL de este panel de administración:</p>
+      <div class="deployment-url"><?= deploymentUrl || 'No disponible fuera de un despliegue publicado.' ?></div>
+    <? } ?>
+  </section>
+</main>
+<script>
+  function runServer(name, ...args) {
+    return new Promise((resolve, reject) => google.script.run
+      .withSuccessHandler(resolve)
+      .withFailureHandler(error => reject(new Error(error.message || error)))[name](...args));
+  }
+
+  const reclamarBtn = document.getElementById('reclamar-btn');
+  if (reclamarBtn) {
+    reclamarBtn.addEventListener('click', async () => {
+      const estado = document.getElementById('reclamar-estado');
+      reclamarBtn.disabled = true;
+      estado.className = 'state visible warning';
+      estado.textContent = 'Configurando...';
+      try {
+        await runServer('reclamarPropiedad');
+        location.reload();
+      } catch (error) {
+        estado.className = 'state visible error';
+        estado.textContent = error.message || String(error);
+        reclamarBtn.disabled = false;
+      }
+    });
+  }
+
+  const configForm = document.getElementById('config-form');
+  if (configForm) {
+    (async () => {
+      try {
+        const config = await runServer('obtenerConfiguracionAdmin');
+        Object.keys(config).forEach(key => {
+          const field = document.getElementById(key);
+          if (field && config[key]) field.value = config[key];
+        });
+      } catch (_error) {
+        // Se mantienen los valores por defecto del formulario.
+      }
+    })();
+
+    configForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const guardarBtn = document.getElementById('guardar-btn');
+      const estado = document.getElementById('config-estado');
+      guardarBtn.disabled = true;
+      estado.className = 'state visible warning';
+      estado.textContent = 'Guardando...';
+      const datos = {
+        nombreContador: document.getElementById('nombreContador').value.trim(),
+        tituloProfesional: document.getElementById('tituloProfesional').value.trim(),
+        nombreEmpresa: document.getElementById('nombreEmpresa').value.trim(),
+        ciudad: document.getElementById('ciudad').value.trim(),
+        direccion: document.getElementById('direccion').value.trim(),
+        telefono: document.getElementById('telefono').value.trim(),
+        whatsapp: document.getElementById('whatsapp').value.trim(),
+        correo: document.getElementById('correo').value.trim(),
+        logoUrl: document.getElementById('logoUrl').value.trim(),
+        colorPrimario: document.getElementById('colorPrimario').value,
+        colorSecundario: document.getElementById('colorSecundario').value
+      };
+      try {
+        await runServer('guardarConfiguracion', datos);
+        estado.className = 'state visible ok';
+        estado.textContent = 'Configuración guardada correctamente.';
+      } catch (error) {
+        estado.className = 'state visible error';
+        estado.textContent = error.message || String(error);
+      } finally {
+        guardarBtn.disabled = false;
+      }
+    });
+  }
+</script>
+</body>
+</html>

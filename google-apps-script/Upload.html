@@ -4,7 +4,7 @@
   <base target="_top">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Carga segura de documentos | Expansión</title>
+  <title>Carga segura de documentos<? if (config.nombreEmpresa || config.nombreContador) { ?> | <?= config.nombreEmpresa || config.nombreContador ?><? } ?></title>
   <style>
     :root{--azul:#0757a5;--azul-oscuro:#063f77;--azul-claro:#eaf3fc;--verde:#13733f;--verde-claro:#eaf7ef;--gris:#f3f6fa;--borde:#d7e0ea;--texto:#273242;--texto-sec:#536174;--rojo:#b42318;--rojo-claro:#fff0ef}
     *{box-sizing:border-box}
@@ -65,7 +65,14 @@
 <body>
 <main>
   <section class="card" aria-labelledby="page-title">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">e</span> Expansión</div>
+    <div class="brand">
+      <? if (config.logoUrl) { ?>
+        <img class="brand-mark" style="object-fit:cover" src="<?= config.logoUrl ?>" alt="">
+      <? } else { ?>
+        <span class="brand-mark" aria-hidden="true"><?= (config.nombreEmpresa || config.nombreContador || 'C').charAt(0).toUpperCase() ?></span>
+      <? } ?>
+      <?= config.nombreEmpresa || config.nombreContador || 'Portal de documentos' ?>
+    </div>
     <h1 id="page-title">Carga segura de documentos</h1>
     <p class="intro">Completa tus datos, revisa los archivos seleccionados y envíalos. Al finalizar verás un comprobante con los nombres recibidos.</p>
     <ol class="steps" aria-label="Proceso de carga"><li>1. Datos</li><li>2. Archivos</li><li>3. Confirmación</li></ol>
@@ -93,8 +100,8 @@
 
       <div class="privacy">
         <strong>Autorización para el tratamiento de datos personales</strong>
-        <p>Autorizo de manera previa, expresa e informada a Expansión para recolectar, almacenar, consultar, utilizar, actualizar y conservar la información incluida en estos documentos exclusivamente para elaborar y gestionar mi declaración de renta.</p>
-        <p>Puedo consultar, actualizar, rectificar o, cuando proceda, solicitar la supresión de mis datos o revocar esta autorización mediante <strong>info@expansion.com.co</strong>.</p>
+        <p>Autorizo de manera previa, expresa e informada a <?= config.nombreEmpresa || config.nombreContador || 'este despacho' ?> para recolectar, almacenar, consultar, utilizar, actualizar y conservar la información incluida en estos documentos exclusivamente para elaborar y gestionar mi declaración de renta.</p>
+        <p>Puedo consultar, actualizar, rectificar o, cuando proceda, solicitar la supresión de mis datos o revocar esta autorización mediante <strong><?= config.correo || 'el correo de contacto informado' ?></strong>.</p>
         <label class="check"><input id="consentimiento" type="checkbox" required><span>He leído este aviso y autorizo el tratamiento de mis datos para la finalidad informada.</span></label>
       </div>
       <p class="note">No adjuntes contraseñas ni información que no sea necesaria para el trámite.</p>
